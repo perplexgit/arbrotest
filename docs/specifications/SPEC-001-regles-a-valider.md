@@ -50,4 +50,12 @@ Aucun test n’est annoncé exécuté : il s’agit de comportements à impléme
 | Personnes de confiance | Plusieurs, comptes actifs obligatoires ; pas d’accès automatique aux généalogies | Nombre maximal et contrôles |
 | Seuil de récupération | Deux confirmations ; procédure dégradée après 72 heures si une seule | Contrôles exacts de la procédure dégradée |
 
+## Résolution complémentaire — désactivation immédiate des e-mails (8 novembre 2026, 19:07 CET)
+
+| Sujet | Accepté | Encore ouvert |
+|---|---|---|
+| Notifications e-mail | Désactivables par contributeur ; effet immédiat, sans délai de grâce | Préférences et interface de réglage |
+| Notifications interface | Obligatoires, non désactivables | Présentation et regroupement |
+| Journalisation | Toutes les notifications, envoyées ou non, sont journalisées | Format et conservation |
+
 Voir [ADR-0010](../decisions/ADR-0010-gouvernance-tracabilite.md) et [ADR-0011](../decisions/ADR-0011-comptes-recuperation.md).
