@@ -1,0 +1,26 @@
+# Secrets et configurations locales
+.env
+.env.*
+!.env.example
+db_ident*.php
+config/*local.php
+config/secrets.php
+
+# Photos, sessions, caches et journaux
+/storage/
+*.log
+
+# Sauvegardes de bases
+*.sql.gz
+*.sql.bak
+*.dump
+
+# Dépendances installées
+/vendor/
+/node_modules/
+
+# Fichiers temporaires et configuration de l'éditeur
+.vscode/
+.idea/
+.DS_Store
+*~
