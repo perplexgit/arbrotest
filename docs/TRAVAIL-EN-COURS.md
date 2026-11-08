@@ -59,3 +59,8 @@ Prochaine question : qui possède l’habilitation de confirmation et que faire 
 
 ## Relecture du socle publié
 Commit 1b8ffeb constaté sur GitHub. bootstrap, configuration, Database et check-db relus par l’assistant. Tests utilisateur : DB CLI sous apache et SELECT de contrôle OK ; cookie ARBROTESTSESSID avec Secure/HttpOnly/SameSite=Lax ; HTML des deux interfaces reçu. Pas de preuve nouvelle de DB sous FPM ni de persistance multi-requêtes dans les résultats disponibles. Les étapes de publication du socle précédemment annoncées comme à faire sont dépassées par ce constat.
+
+## T-004 — Avancement au 8 novembre, 18:09 CET
+Gouvernance et récupération précisées : super-administrateur de plateforme, consultation d’urgence justifiée et journalisée, traçabilité totale avec journaux append-only, annulation de rapprochement sur demande de l’administrateur d’ensemble validée par le super-administrateur ou délégué, délégation explicite, succession par confirmation d’une personne de confiance de la plateforme. Récupération ordinaire par e-mail ; personnes de confiance multiples avec comptes actifs ; seuil de deux confirmations, procédure dégradée après 72 heures. Voir [ADR-0010](decisions/ADR-0010-gouvernance-tracabilite.md) et [ADR-0011](decisions/ADR-0011-comptes-recuperation.md).
+
+Prochaine question : définition précise de l’habilitation de confirmation d’identité et cas d’auto-confirmation par l’importateur habilité. Puis synthèse d’affichage, retrait/correction, relations contestées. Pas de schéma métier créé.

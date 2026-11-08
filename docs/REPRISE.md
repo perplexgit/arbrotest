@@ -38,3 +38,6 @@ Référence distante relue : 1b8ffeb. Code bootstrap/config/Database et test CLI
 Le socle PHP est publié dans 1b8ffeb et relu. DB CLI sous apache et contrôle SQL annoncés réussis par l’utilisateur ; cookie dédié et attributs attendus observés sur HTTP ; deux pages rendent le HTML. La connexion DB depuis FPM et la persistance multi-requêtes ne sont pas démontrées par les sorties disponibles.
 
 T-004 avance : fiche unique, divergences conservées, GEDCOM requis et choix 1B/2A/3A acceptés. Ils ne sont pas implémentés. Voir [ADR-0008](decisions/ADR-0008-identite-contributions.md) et [ADR-0009](decisions/ADR-0009-gedcom.md). Publication de ce lot documentaire à vérifier après application ; aucun changement de code.
+
+## Actualisation — arbitrages jusqu’à 18:09 CET
+T-004 avance : gouvernance (super-administrateur, consultation d’urgence, traçabilité totale, annulation et succession) et récupération (e-mail, personnes de confiance, seuil de deux confirmations, délai de 72 heures) précisés. Voir [ADR-0010](decisions/ADR-0010-gouvernance-tracabilite.md) et [ADR-0011](decisions/ADR-0011-comptes-recuperation.md). Ces décisions ne sont pas implémentées ; aucun changement de code.
