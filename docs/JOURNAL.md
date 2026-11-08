@@ -32,5 +32,11 @@ La revue confirme req.md et la reconstruction ; elle relève quatre statuts de p
 - Séparer les dossiers n’assure pas une isolation système totale.
 - Des scans bloqués ne prouvent ni intrusion réussie ni sécurité complète.
 
+## 8 novembre, 15:48 CET — Cible public/ validée
+Après lecture des sorties serveur, Git est confirmé opérationnel sous jkl22 et le VirtualHost arbrotest est identifié sur 80 et 443. L’utilisateur accepte public/ comme racine web. ADR-0006 passe de proposition à décision acceptée. Préparation des copies, du VirtualHost et des tests ; bascule non encore constatée. Aucun changement de production ou de DB demandé.
+
 ## Format des prochaines entrées
 Date, changement significatif, raison, tâche/décision, résultat et preuve, effet sur la suite. Pas de secrets, pas d’empreinte d’authentification, pas de transcription exhaustive.
+
+## 8 novembre, vers 15:59 CET — public/ servi et testé
+L’utilisateur fournit Syntax OK, rechargement réussi, sonde public exacte, redirection HTTP 301, racine 302 vers desktop et vers app pour iPhone, HTML des deux vues, refus/absence sur les chemins internes. La finalisation locale vérifie encore sonde et pages avant de retirer les anciennes copies, puis corrige les liens et conserve la configuration de référence. Pas de changement DB ou de session. Publication du nettoyage à constater ; voir exploitation/VALIDATION-PUBLIC-2026-11-08.md.

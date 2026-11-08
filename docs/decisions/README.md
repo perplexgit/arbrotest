@@ -9,7 +9,7 @@ Une ADR conserve un choix structurant, les alternatives et ses conséquences. L�
 | [0003](ADR-0003-photos.md) | Médias | Proposition à instruire |
 | [0004](ADR-0004-identites-fusion.md) | Fusion des ensembles | Exigence retenue, mécanisme ouvert |
 | [0005](ADR-0005-calques.md) | Contributions d’auteurs | Exigence retenue, modèle ouvert |
-| [0006](ADR-0006-racine-web-api.md) | Frontière web et API | Arbitrage ouvert |
+| [0006](ADR-0006-racine-web-api.md) | Frontière web et API | public/ accepté ; bascule et tests constatés, publication du nettoyage à vérifier |
 | [0007](ADR-0007-documentation.md) | Mémoire et reprise | Principe retenu, présentation reconstruite |
 
 Une précision compatible est datée dans la fiche. Un changement qui contredit une décision acceptée reçoit une nouvelle ADR et remplace explicitement l’ancienne sans effacer sa justification. Une idée dans un schéma ne vaut pas validation.

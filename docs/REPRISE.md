@@ -19,8 +19,14 @@ Contrôle GitHub du 8 novembre 2026 : référence observée `0a14c94fbce2ffbc372
 | Nouvelle documentation | Publiée et relue | Reconstruction fbe567f ; lecture ciblée au commit 0a14c94 ; utilité à confirmer en situation de reprise |
 | Documentation obligatoire | Publiée | Ajout à req.md dans 0a14c94, contenu relu |
 
+## Décision et intervention en cours
+L’utilisateur a accepté public/ comme seule racine web le 8 novembre 2026 à 15:48 CET. Git fonctionne sous jkl22 et le VirtualHost de test est identifié sur 80/443 selon les sorties fournies. Bascule Apache et tests reçus de l’utilisateur vers 15:59 CET ; la finalisation retire les originaux et corrige les liens vers public/. Les preuves sont dans exploitation/VALIDATION-PUBLIC-2026-11-08.md. La publication de cette étape reste à vérifier.
+
 ## Continuité
 [Travail en cours](TRAVAIL-EN-COURS.md) est la passation opérationnelle. [Planning](PLANNING.md) donne l’ordre des livrables. Ne pas recopier ces statuts dans tous les documents.
 
 ## Actualisation
 Une ligne change après un fait nouveau vérifié. La preuve indique code lu, résultat utilisateur ou test exécuté. Une commande proposée n’est pas un résultat. Après publication, constater GitHub et noter le résultat lors de la mise à jour utile suivante ; éviter une boucle de commits qui ne feraient que vérifier le commit précédent.
+
+## Avancement public/
+La nouvelle racine est servie : sonde exacte, redirections et HTML attendus ; chemins internes testés en 403/404. Le nettoyage local retire uniquement les anciennes copies identiques et la sonde. Pas de validation des sessions, de la connexion DB ou de l’authentification à cette étape. [Preuves](exploitation/VALIDATION-PUBLIC-2026-11-08.md).

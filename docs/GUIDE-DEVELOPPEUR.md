@@ -18,17 +18,17 @@ git remote -v
 Ne pas lancer un reset, un nettoyage ou un pull avant d’avoir compris l’état local. Les chemins serveur sont décrits dans [Environnements](exploitation/ENVIRONNEMENTS.md).
 
 ## Explorer le prototype
-Commencer par [index.php](../index.php), puis [app/index.php](../app/index.php) et [desktop/index.php](../desktop/index.php). Pas de service métier derrière les deux pages actuelles.
+Commencer par [index.php](../public/index.php), puis [app/index.php](../public/app/index.php) et [desktop/index.php](../public/desktop/index.php). Pas de service métier derrière les deux pages actuelles.
 
 Points observés dans le routeur : ?desktop mémorise le choix PC ; ?mobile efface ce choix et redirige vers app mais ne mémorise pas un choix mobile persistant sur PC ; si les deux paramètres sont présents, desktop est traité en premier. La détection User-Agent sélectionne une vue, jamais une permission.
 
 ## Tester localement le code présent
 Sur une copie de développement avec PHP 8.3 :
 ```bash
-php -l index.php
-php -l app/index.php
-php -l desktop/index.php
-php -S 127.0.0.1:8080 -t .
+php -l public/index.php
+php -l public/app/index.php
+php -l public/desktop/index.php
+php -S 127.0.0.1:8080 -t public
 ```
 Dans un autre terminal :
 ```bash

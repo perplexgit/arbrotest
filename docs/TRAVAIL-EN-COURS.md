@@ -4,7 +4,7 @@
 Situation : reconstruction publiée dans fbe567f, relue sur GitHub au commit 0a14c94 le 8 novembre 2026. La règle documentaire obligatoire est également publiée dans req.md. Aucune modification PHP, Apache ou DB par ces changements documentaires. Publication et lecture ciblée vérifiées ; le critère de qualité reste l’usage réel par une nouvelle session ou un développeur. Voir la [revue](revues/2026-11-08.md).
 
 ## Chantier technique
-ID : T-002, suivi de T-003 pour les corrections acceptées. Prêt à ouvrir.
+ID : T-002, suivi de T-003. Inventaire initial reçu : Git propre sous jkl22 sur f5d4157 ; httpd -S reconnaît le VirtualHost de test une fois sur chaque port 80 et 443. L’utilisateur accepte public/ à 15:48 CET le 8 novembre. Bascule, syntaxe et tests transmis et conformes vers 15:59 CET. Finalisation des copies et des documents ; publication à vérifier. T-002/T-003 ne sont pas clos globalement : sessions et connexion DB restent à traiter.
 
 ### Objectif et première action
 Établir la configuration réelle avant d’étendre le prototype. Demander les extraits utiles du VirtualHost de test et de ses règles héritées, expurgés de secrets ; relire le code courant et demander l’état local si une collision est possible. Ne pas demander le fichier des mots de passe.
@@ -45,3 +45,6 @@ Aucune autre session n’est déclarée dans la conversation disponible ; cela n
 - Prochaine action :
 
 Créer des fiches séparées quand plusieurs travaux réellement actifs rendent cette page trop longue, pas une fiche hypothétique pour chaque fonctionnalité future.
+
+## Passation après bascule public/
+Résultat utilisateur : syntaxe et rechargement réussis ; nouvelle racine prouvée par sonde ; URL conservées ; PHP exécuté ; aucun contenu interne sur les chemins testés. Finalisation locale : retrait des trois originaux et de la sonde après recontrôle. Prochaine action : relire le diff, publier puis vérifier GitHub. Ensuite : initialisation PHP commune, paramètres de session et test DB privé, sans schéma métier. [Validation détaillée](exploitation/VALIDATION-PUBLIC-2026-11-08.md).

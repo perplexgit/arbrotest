@@ -2,16 +2,16 @@
 
 ## 1. Le code d’aujourd’hui
 ```text
-Requête / -> index.php -> redirection 302 vers /app/ ou /desktop/
-Requête /app/ -> page de démonstration mobile
-Requête /desktop/ -> page de démonstration PC
+Requête / -> public/index.php -> redirection 302 vers /app/ ou /desktop/
+Requête /app/ -> public/app/index.php -> page de démonstration mobile
+Requête /desktop/ -> public/desktop/index.php -> page de démonstration PC
 ```
 
 | Code | Rôle réel | Limite |
 |---|---|---|
-| [Routeur](../index.php) | Démarrer une session, choisir la vue | Pas une authentification |
-| [Page mobile](../app/index.php) | Titre et lien vers PC | Pas une interface métier |
-| [Page PC](../desktop/index.php) | Titre et lien vers mobile | Pas une interface métier |
+| [Routeur](../public/index.php) | Démarrer une session, choisir la vue | Pas une authentification |
+| [Page mobile](../public/app/index.php) | Titre et lien vers PC | Pas une interface métier |
+| [Page PC](../public/desktop/index.php) | Titre et lien vers mobile | Pas une interface métier |
 
 Les autres dossiers ont été créés sur le serveur mais ne portent pas encore de code métier publié dans l’état examiné.
 
@@ -46,10 +46,13 @@ Le serveur contrôle le droit de consulter la ressource avant de servir le fichi
 | storage | Fichiers privés et générés | Exécuter du code téléversé |
 
 ## 6. Les arbitrages encore nécessaires
-- Frontière web : une racine public/ peut servir DEUX interfaces ; ce choix n’impose pas une UI unique. Comparer cette cible à la racine projet actuelle avant de déplacer quoi que ce soit.
-- API : le précédent exemple Apache interdit api/ alors que l’API est prévue comme appelable. Résoudre avant de proposer un test HTTP d’endpoint.
+- Frontière web : public/ est accepté comme seule racine web le 8 novembre 2026 à 15:48 CET. Les deux interfaces et les URL sont conservées. La bascule est constatée par les sorties utilisateur ; les originaux sont retirés lors de la finalisation. Les preuves sont dans exploitation/VALIDATION-PUBLIC-2026-11-08.md. Voir ADR-0006 et le plan de migration.
+- API : la cible est public/api/ pour les entrées HTTP, core/ pour les services internes. Aucun endpoint métier n’existe encore ; la bascule doit être vérifiée avant de considérer ce périmètre comme établi.
 - Sessions : centraliser paramètres, stockage et préférence de vue ; le dossier storage/sessions n’est pas utilisé automatiquement.
 - Médias : choisir une seule politique cohérente entre public et privé.
 - Isolation : le même utilisateur PHP pour deux sites peut accéder aux deux ; distinguer séparation logique et barrière système.
 
 [Décisions](decisions/README.md) · [Guide développeur](GUIDE-DEVELOPPEUR.md) · [Prochain travail](TRAVAIL-EN-COURS.md).
+
+## Implantation publique validée
+DocumentRoot : /var/www/sub-domains/arbrotest/public. Seuls public/index.php, public/app/ et public/desktop/ servent les vues ; public/api/ est réservé et vide. core, config, migrations, storage et docs restent hors racine web. La configuration de référence est [versionnée](exploitation/apache/arbrotest.conf) ; elle ne se déploie pas automatiquement. Les fonctions métier et la centralisation de session restent à construire.
