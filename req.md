@@ -25,3 +25,23 @@ La [fiche de travail](docs/TRAVAIL-EN-COURS.md) sert de passation. Les sessions 
 
 ## Formule d’entrée
 « Suis req.md sur mon GitHub perplexgit/arbrotest, puis : [ma question]. »
+
+## Documentation obligatoire avec chaque évolution
+
+Toute intervention ayant un impact sur le projet inclut, sans demande
+supplémentaire de l’utilisateur, la mise à jour des documents concernés.
+
+Une livraison n’est pas complète si le changement technique ou fonctionnel
+et sa documentation ne sont pas cohérents.
+
+Ne pas modifier tous les documents systématiquement : actualiser les
+références pertinentes et utiliser des liens pour éviter les répétitions.
+
+Distinguer proposition, décision validée, modification préparée,
+application constatée, publication et test réussi.
+
+À la fin de l’intervention, indiquer les documents modifiés ou à appliquer.
+Si aucune mise à jour documentaire n’est nécessaire, le signaler brièvement.
+
+Cette obligation ne constitue pas une autorisation d’écriture directe
+sur GitHub ni une synchronisation automatique entre conversations.
