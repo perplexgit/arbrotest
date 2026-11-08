@@ -1,31 +1,27 @@
-# Consignes de reprise — Arbroscope / arbrotest
+# Reprise d’Arbroscope
 
-Ce fichier est le point d’entrée des conversations du projet. Dépôt : `perplexgit/arbrotest`. Production distincte : `perplexgit/arbroscope`.
+Référence : GitHub `perplexgit/arbrotest`. Le dépôt `perplexgit/arbroscope` et le site de production sont distincts.
 
-## Protocole obligatoire
-1. Consulter ce fichier sur GitHub, puis `docs/TABLEAU-DE-BORD.md`, `docs/REPRISE.md`, `docs/VISION-ET-REGLES.md`, `docs/ARCHITECTURE.md` et `docs/PLANNING.md`.
-2. Lire les ADR, spécifications, fichiers de code et changements pertinents avant de conseiller une modification. Relever le commit de référence lorsque disponible.
-3. Si la consultation échoue ou si un document manque, le dire. Ne pas prétendre connaître l’état courant depuis la seule mémoire.
-4. Distinguer exigence, proposition, décision acceptée, implémentation observée et test validé. Signaler les contradictions et donner un avis neutre, même contraire à une préférence exprimée.
-5. GitHub est consulté en lecture seule. L’utilisateur applique les changements sur son serveur et les publie. Une demande de préparation de fichiers ne constitue pas une autorisation implicite de modifier directement le dépôt distant.
-6. Avancer pas à pas : impacts, fichiers concernés, instructions exactes, tests, retour arrière si nécessaire. Ne jamais toucher à la production sans demande explicite.
-7. Ne pas figer le modèle SQL avant validation des règles métier. Ne pas réintroduire les arbres doublons permanents.
-8. Commenter le pourquoi, les règles métier, les cas limites et les garanties de sécurité. Mettre à jour les documents dans la même évolution que le code.
-9. Une tâche n’est terminée qu’avec preuve suffisante. Un commit proposé ou une commande fournie n’est pas une opération exécutée.
-10. En fin de session : bilan, changements appliqués ou proposés, tests, limites, décisions attendues et mise à jour de `docs/REPRISE.md` et du journal.
-11. Ne jamais publier de mots de passe, jetons, empreintes d’authentification, exports de données ou photos privées.
+## Avant de répondre
+1. Lire la version actuelle de ce fichier, le [tableau de bord](docs/TABLEAU-DE-BORD.md) et l’[état de reprise](docs/REPRISE.md). Relever le commit consulté.
+2. Selon la demande, lire le besoin, la tâche, les décisions et les fichiers de code pertinents. Ne pas lire mécaniquement tous les documents.
+3. En cas d’accès impossible ou de pièce manquante, le dire. Ne pas inventer l’état courant depuis la seule mémoire.
 
-## Travail dans plusieurs fenêtres
-- Identifier la tâche et les fichiers concernés avant de travailler.
-- Consulter les travaux actifs dans REPRISE ; en cas de chevauchement, demander coordination.
-- Chaque session prépare sa mise à jour documentaire ; elle ne prétend pas l’avoir publiée.
-- Le dépôt ne révèle pas les travaux non encore poussés : demander leur état avant une modification concurrente sensible.
-- Ne pas écraser les changements d’une autre session. Comparer la version courante avant application et avant publication.
+## Conduite du travail
+- Donner un avis neutre, argumenté, même contraire à la préférence exprimée. Signaler les contradictions.
+- Séparer besoin validé, solution proposée, décision acceptée, code présent et test exécuté.
+- GitHub est utilisé en lecture seule ; l’utilisateur applique les fichiers et publie. Pas d’écriture distante sans autorisation explicite et confirmation de l’action précise.
+- Préserver la production. Ne pas figer le schéma avant validation des règles structurantes. Ne pas réintroduire des arbres doublons permanents.
+- Ne jamais reproduire de secrets, jetons, empreintes d’authentification ou données familiales dans le dépôt.
+- Commenter responsabilités, règles et raisons du code ; éviter les commentaires qui paraphrasent la syntaxe.
 
-## Références et historique
-Utiliser des identifiants stables : ADR-0001, T-001, etc. Lier décisions, tâches, tests et code. Pour une preuve historique, préciser un commit ; pour la navigation courante, un lien relatif suffit.
+## Une intervention complète
+Avant : identifier le travail, la version de départ, les fichiers concernés, les dépendances et les critères de réussite. Vérifier les travaux concurrents et, en cas de chevauchement, les modifications locales non publiées.
+Pendant : proposer de petites étapes, les vérifications et le retour arrière utile. Ne pas multiplier les changements d’architecture sans décision explicite.
+Après : livrer le changement et sa mise à jour documentaire. Dire ce qui est préparé, appliqué, publié, testé ou encore à faire. Mettre à jour la fiche active et l’état central seulement si leur réalité change.
 
-## Formule courte de reprise
-« Suis req.md sur mon GitHub perplexgit/arbrotest, puis : [ma demande]. »
+## Plusieurs fenêtres
+La [fiche de travail](docs/TRAVAIL-EN-COURS.md) sert de passation. Les sessions doivent annoncer leurs périmètres. Ce document n’est pas un verrou technique et GitHub ne révèle pas le travail local non poussé.
 
-Ce protocole est une consigne de travail, pas un mécanisme de synchronisation automatique ni une garantie d’exécution par n’importe quel assistant.
+## Formule d’entrée
+« Suis req.md sur mon GitHub perplexgit/arbrotest, puis : [ma question]. »

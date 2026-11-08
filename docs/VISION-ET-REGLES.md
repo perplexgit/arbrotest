@@ -1,27 +1,52 @@
-# Vision et règles métier
+# Le produit : scénarios, règles et limites
 
-## But
-Refondre Arbroscope dans arbrotest sans perturber le site utilisé actuellement. Concevoir les usages smartphone et PC, avec une logique métier commune et des interfaces adaptées.
+## 1. Le besoin
+Permettre à chacun de commencer une généalogie sans administrer celles des autres. Lorsque des identités communes sont confirmées, faire converger les généalogies plutôt que conserver des copies indépendantes. Préserver les contributions et leurs auteurs.
 
-## Exigences exprimées par l’utilisateur
-- Un nouvel utilisateur peut créer son arbre et l’administrer sans devenir administrateur des autres arbres.
-- Conserver les possibilités de visite autorisée d’arbres ne lui appartenant pas.
-- Un utilisateur ne peut appartenir généalogiquement à deux arbres indépendants : dans ce cas les arbres doivent être fusionnés.
-- Si une même personne est identifiée dans deux arbres, fusionner les arbres après vérification des tronçons communs.
-- Conserver les versions d’une même personne sous forme de calques appartenant chacun à leur auteur.
-- Documenter les choix, les solutions techniques, leur évolution, le planning et les liens vers le code ; commenter utilement le code.
-- Donner des avis neutres, non complaisants.
+La refonte doit servir smartphone et PC, tout en laissant la production fonctionner.
 
-## Distinctions impératives
-Un compte applicatif n’est pas une personne généalogique. Une visite autorisée n’est pas une appartenance généalogique. Un candidat doublon n’est pas une identité confirmée. Fusion d’identités, fusion de réseaux familiaux et rapprochement de contributions sont des opérations distinctes à spécifier.
+## 2. Exemple de bout en bout
+### Claire commence
+Claire crée un compte et commence sa généalogie. Elle peut gérer son espace initial ; cela ne lui donne aucun droit sur les informations de Paul. Le lien exact entre compte, personne et administration reste à définir.
 
-## Hypothèses non validées
-- Définition précise d’un arbre : composante connexe, espace de gestion ou autre objet.
-- Unicité mondiale d’une identité et procédure de résolution d’une erreur de rapprochement.
-- Droits d’administration après fusion ; ils ne doivent pas être supposés transférés automatiquement.
-- Unité du calque : fiche entière, groupe de faits ou assertions individuelles.
-- Mode de synthèse à l’affichage : choix personnel, accord partagé ou valeur de référence.
-- Personnes vivantes, confidentialité, consentement, invitations, révocation et suppression.
-- Traitement d’une suppression de relation qui sépare un arbre en plusieurs ensembles.
+### Claire visite chez Paul
+Paul autorise Claire à consulter. Cette visite ne crée pas une appartenance généalogique, ne fusionne rien et ne donne pas un droit d’administration.
 
-Aucune règle « dernier auteur gagnant » ni fiche canonique imposée n’a été validée.
+### Une personne paraît commune
+Une fiche saisie par Claire ressemble à une fiche de Paul. Le système doit permettre une vérification. Un nom identique n’est pas une identité confirmée. La recherche ne doit pas devenir un moyen d’obtenir des données privées d’un autre ensemble.
+
+### L’identité est confirmée
+Les parties communes doivent être examinées et la réunion des arbres préparée. Les relations et contradictions comptent autant que les champs d’identité. Le résultat doit expliquer les éléments réunis et l’effet sur les droits avant une application contrôlée. Qui valide et selon quelle procédure reste à trancher.
+
+### Deux versions existent
+Claire indique 1921 comme année de naissance ; Paul indique 1922, avec une autre source. La réunion doit conserver les versions attribuées aux auteurs. Aucune règle « dernier auteur gagnant » ou fiche canonique imposée n’est validée.
+
+### Une erreur a été commise
+Si les deux fiches ne représentaient pas la même personne, la correction doit pouvoir être pensée même après de nouvelles contributions. Le mécanisme technique n’est pas encore choisi ; cette question doit précéder la conception de la fusion.
+
+Ces scénarios décrivent le produit attendu, pas des fonctionnalités déjà codées.
+
+## 3. Règles exprimées
+| ID | Exigence |
+|---|---|
+| R-01 | Créer et administrer sa généalogie sans administration implicite d’autrui |
+| R-02 | Conserver les visites autorisées des autres généalogies |
+| R-03 | Un utilisateur ne doit pas appartenir généalogiquement à deux arbres indépendants ; préciser ce que signifie cette appartenance |
+| R-04 | Une personne commune confirmée implique la fusion des arbres concernés |
+| R-05 | Vérifier les tronçons et branches communes avant fusion |
+| R-06 | Préserver les versions comme calques appartenant chacun à leur auteur |
+| R-07 | Adapter smartphone et PC en gardant les règles métier communes |
+| R-08 | Préserver l’existant et expliquer les choix et leur évolution |
+
+Une simple correspondance candidate ne vaut pas identité confirmée. Le partage permanent d’une fiche entre deux arbres restant indépendants n’est pas la solution finale demandée.
+
+## 4. Vocabulaire de travail
+Compte : identité de connexion. Personne : être humain représenté. Fiche : représentation enregistrée ou affichée. Arbre : ensemble généalogique dont la définition formelle reste à préciser. Calque : version ou contribution attribuée à un auteur ; sa granularité reste ouverte. Visite : droit de lecture, pas appartenance. Fusion : réunion contrôlée, à distinguer du rapprochement d’identité et de la conservation des versions.
+
+## 5. Questions structurantes
+Droits après fusion, validateur d’identité, unité et affichage des calques, relations contestées dans les calculs, correction d’une erreur, confidentialité des personnes vivantes et séparation d’un ensemble après suppression d’un lien.
+
+[Les traiter dans le travail métier](TRAVAIL-EN-COURS.md#chantier-metier) et [SPEC-001](specifications/SPEC-001-regles-a-valider.md). Les anciens exemples SQL de la conversation ne sont pas un modèle accepté.
+
+## 6. Ce qui n’est pas engagé
+Ni framework imposé, ni fusion automatique, ni registre mondial d’identités, ni mode hors ligne, ni calendrier de production promis. Ces choix nécessiteraient une justification supplémentaire.

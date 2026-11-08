@@ -1,25 +1,20 @@
-# ADR-0007 — Documentation versionnée et req.md
+# ADR-0007 — Transmettre la compréhension et le travail
 
-Date : 2026-11-08 (formalisation de la conversation des 7–8 novembre).
-Statut : Acceptée.
-Validation : échanges utilisateur ; la synthèse initiale reste à relire.
+Formalisation : 8 novembre 2026. Statut : Principe retenu.
 
-## Contexte
-Multiples fenêtres, besoin de décisions expliquées, planning, code commenté et historique fiable.
+## Problème
+Plusieurs fenêtres et un futur développeur doivent poursuivre sans reconstituer les conversations.
 
 ## Options
-Mémoire des conversations ; outil de suivi séparé ; Markdown versionnés dans le dépôt.
+Mémoire conversationnelle seule, nouvel outil de suivi, Markdown versionnés liés au code.
 
-## Décision ou proposition
-Markdown versionnés, tableau de bord, ADR, planning, journal et req.md comme point d’entrée obligatoire. GitHub en lecture seule pour l’assistant.
+## Choix ou proposition
+README et tableau de bord lisibles, état central, décisions, travail en cours et req.md.
 
-## Conséquences et limites
-Discipline de mise à jour requise. Pas de synchronisation automatique des fenêtres. Une synthèse ne transforme pas les anciennes propositions en décisions.
+## Conséquences
+La mise à jour fait partie du travail ; elle ne doit pas devenir une deuxième application à maintenir. Les fenêtres ne sont pas synchronisées automatiquement.
 
-## Vérification et liens
-T-001 ; req.md ; REPRISE.md
-Preuves de code et de tests : à compléter après vérification du dépôt et exécution.
-Aucun commit historique n’est inventé.
+## Questions restantes et vérification
+La première édition publiée reste dans Git ; la nouvelle doit être testée à l’usage avant d’ajouter un autre outil.
 
-## Évolution
-Aucune décision remplaçante enregistrée. En cas de changement, ajouter une ADR liée et conserver celle-ci.
+[Document associé](../TRAVAIL-EN-COURS.md). L’existence de cette fiche ne prouve pas un code ou un test : consulter l’état de reprise et les preuves du travail correspondant. Une décision incompatible future doit être liée comme remplaçante.

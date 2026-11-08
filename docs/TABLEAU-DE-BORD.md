@@ -1,35 +1,60 @@
-# Tableau de bord
+# Arbroscope — tableau de bord du projet
 
-État documentaire initial : 2026-11-08. Source : conversation de lancement jusqu’à la demande de création documentaire à 09:16 CET. Aucun commit de livraison documentaire encore vérifié.
+> Comprendre ce que nous construisons, savoir ce qui fonctionne et reprendre le prochain travail.
 
-## Situation
-| Domaine | État | Preuve / limite |
+## 1. Le projet en une minute
+Arbroscope doit permettre de démarrer une généalogie indépendante, de la consulter sur smartphone ou PC, et de la réunir avec une autre généalogie lorsqu’une personne commune est confirmée.
+
+La réunion ne doit pas effacer les différences : les versions des personnes sont conservées sous forme de calques appartenant à leurs auteurs. Les droits de visite, de contribution et d’administration doivent rester distincts.
+
+**La difficulté centrale est de réunir des identités et des relations sans confondre les personnes, perdre les versions ou transférer abusivement des droits.** Le dessin de l’arbre n’est qu’une partie du projet.
+
+[Lire les scénarios et les règles](VISION-ET-REGLES.md).
+
+## 2. La situation réelle
+Le site de production reste en place. Le chantier arbrotest dispose d’un routeur et de deux écrans de démonstration. Les comptes, les fiches généalogiques, les calques et les fusions ne sont pas encore développés dans le code publié.
+
+Le premier code et la première documentation sont bien publiés sur GitHub : 2aece4e et bd3be37. Cette reconstruction documentaire est préparée sur ce dernier commit ; sa publication sera à vérifier après application.
+
+L’[état de référence](REPRISE.md) contient les preuves et limites, sans obliger à les répéter dans chaque document.
+
+## 3. Comment le futur système s’organise
+```mermaid
+flowchart LR
+    M[Interface smartphone] --> H[Entrées HTTP communes]
+    P[Interface PC] --> H
+    H --> S[Services métier et droits]
+    S --> B[(Données généalogiques)]
+    S --> F[Médias et contributions]
+```
+Ce schéma décrit la cible, pas une implémentation déjà présente. Les présentations peuvent différer ; les règles d’identité, de droits et de fusion sont communes. [Comprendre la technique](ARCHITECTURE.md).
+
+## 4. La prochaine étape concrète
+Deux chantiers peuvent avancer sans se gêner :
+
+| Travail | Question à résoudre | Résultat attendu |
 |---|---|---|
-| Production | À préserver | Base `arbroscope`, domaine distinct |
-| Environnement refonte | Socle partiellement installé | Dossiers et réponses HTTP transmis par l’utilisateur |
-| Apache | Syntaxe validée | `Syntax OK` rapporté ; configuration effective à relire |
-| Interfaces de test | Accessibles | `/app/` et `/desktop/` : 200 ; racine : 302 vers desktop |
-| Git local | Initialisé | Répertoire Git séparé, sortie utilisateur |
-| GitHub | Dépôt privé identifié | `perplexgit/arbrotest`, vide lors de la consultation précédente ; premier push non confirmé |
-| Base refonte | Droits configurés | Grants `arbrotest@localhost` transmis ; connexion applicative non testée |
-| Modèle métier | À spécifier | Les exemples SQL de conversation ne sont pas un schéma validé |
-| Documentation | Livraison initiale préparée | Installation, commit et push à confirmer |
+| Établir le socle réel | Que fait exactement le serveur et que faut-il corriger avant d’ajouter du métier ? | Inventaire et proposition cohérente de routage, sessions, API et accès privés |
+| Définir les règles structurantes | Qui décide d’une identité, d’une fusion et de ce qui est visible après ? | Six scénarios tranchés et des critères testables avant de créer les tables |
 
-## Priorités
-1. T-001 : installer, relire et publier cette documentation.
-2. T-002 : vérifier le dépôt et la configuration effective sans toucher à la production.
-3. T-003 : corriger les incohérences API, photos, sessions et permissions.
-4. T-004 : valider les règles d’identité, de fusion et de propriété des contributions.
+Le [travail en cours](TRAVAIL-EN-COURS.md) précise où reprendre. Le [planning](PLANNING.md) explique l’ordre et les critères de passage, pas des dates inventées.
 
-## Accès documentaire
-- [Vision](VISION-ET-REGLES.md) · [Architecture](ARCHITECTURE.md)
-- [Planning](PLANNING.md) · [Journal](JOURNAL.md) · [Reprise](REPRISE.md)
-- [Décisions](decisions/README.md) · [Spécifications](specifications/README.md)
-- [Environnements](exploitation/ENVIRONNEMENTS.md) · [Installation](exploitation/INSTALLATION.md)
-- [Code et commentaires](qualite/CONVENTIONS-DE-CODE.md) · [Tests](qualite/STRATEGIE-DE-TESTS.md)
+## 5. Pourquoi ces choix ?
+| Choix | Intérêt | Coût ou vigilance |
+|---|---|---|
+| Environnement séparé | Préserver l’existant | Isolation effective à vérifier |
+| Deux interfaces et un cœur | Ergonomie adaptée sans règles dupliquées | Davantage de présentation et de tests |
+| Fusion après identité confirmée | Éviter les généalogies doublons durables | Gouvernance, conflits et réparation à concevoir |
+| Calques d’auteurs | Conserver les versions et leur provenance | Affichage, droits et calculs plus exigeants |
+| Documentation liée au code | Transmettre le projet sans relire les conversations | Mise à jour avec les changements réels |
 
-## Blocages à ne pas oublier
-- L’API a été interdite par Apache dans les exemples précédents, bien qu’elle soit prévue pour être appelée par les interfaces.
-- Les photos affichables ont été décrites à la fois comme privées et comme directement accessibles : stratégie à unifier.
-- Le comportement de fusion et la gouvernance après fusion ne sont pas définis.
-- La protection des données et l’isolation système ne sont pas démontrées par de simples dossiers séparés.
+[Voir les décisions, alternatives et limites](decisions/README.md).
+
+## 6. Vous arrivez comme développeur ?
+Lisez les règles, l’état réel, puis le [guide développeur](GUIDE-DEVELOPPEUR.md). Il mène aux fichiers présents et aux tests du prototype. Prenez ensuite un périmètre de travail, consultez ses décisions et définissez sa réussite avant d’écrire du code.
+
+## 7. Retrouver l’histoire et poursuivre
+- [Journal des évolutions](JOURNAL.md) : les événements qui expliquent le présent.
+- [Travail en cours](TRAVAIL-EN-COURS.md) : le point de passage entre sessions.
+- [Méthode de contribution](qualite/CONVENTIONS-DE-CODE.md) : code, commentaires et mise à jour ciblée.
+- [req.md](../req.md) : entrée courte pour une nouvelle conversation.

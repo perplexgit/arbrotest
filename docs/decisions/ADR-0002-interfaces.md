@@ -1,25 +1,20 @@
-# ADR-0002 — Interfaces smartphone et PC avec cœur commun
+# ADR-0002 — Adapter les interfaces, partager les règles
 
-Date : 2026-11-08 (formalisation de la conversation des 7–8 novembre).
-Statut : Acceptée comme direction, détails ouverts.
-Validation : échanges utilisateur ; la synthèse initiale reste à relire.
+Formalisation : 8 novembre 2026. Statut : Direction retenue.
 
-## Contexte
-Le projet doit servir réellement les usages smartphone et PC sans multiplier les règles métier.
+## Problème
+Smartphone et PC n’ont pas la même ergonomie ; les règles doivent rester cohérentes.
 
 ## Options
-Interface unique responsive ; deux interfaces indépendantes ; deux interfaces avec cœur partagé.
+UI responsive commune ; applications indépendantes ; présentations adaptées avec cœur partagé.
 
-## Décision ou proposition
-Deux interfaces adaptées, cœur et API communs. Réutiliser les composants utiles plutôt que les dupliquer systématiquement.
+## Choix ou proposition
+Conserver des présentations adaptées et un cœur commun ; réutiliser les composants pertinents, responsive compris.
 
-## Conséquences et limites
-Coût de maintenance des vues distinctes ; cohérence fonctionnelle à tester. Ce choix est indépendant du choix DocumentRoot public/.
+## Conséquences
+Liberté de présentation, mais coût de maintenance et de tests supérieur à une vue unique. Pas deux algorithmes de droits ou de fusion.
 
-## Vérification et liens
-T-003 ; ARCHITECTURE.md
-Preuves de code et de tests : à compléter après vérification du dépôt et exécution.
-Aucun commit historique n’est inventé.
+## Questions restantes et vérification
+Rendu exact, sélection de vue, appareils intermédiaires et composants communs à définir. La racine public/ est un choix distinct.
 
-## Évolution
-Aucune décision remplaçante enregistrée. En cas de changement, ajouter une ADR liée et conserver celle-ci.
+[Document associé](../ARCHITECTURE.md). L’existence de cette fiche ne prouve pas un code ou un test : consulter l’état de reprise et les preuves du travail correspondant. Une décision incompatible future doit être liée comme remplaçante.

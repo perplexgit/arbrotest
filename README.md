@@ -1,15 +1,21 @@
-# Arbroscope — refonte arbrotest
+# Arbroscope — dossier de compréhension et de reprise
 
-Application de généalogie en cours de refonte, isolée de la production.
+Arbroscope est un projet de généalogie collaborative : commencer sa généalogie, retrouver ses liens familiaux, puis réunir les généalogies qui se recoupent sans perdre les contributions de leurs auteurs.
 
-- [Tableau de bord](docs/TABLEAU-DE-BORD.md)
-- [Consignes des conversations](req.md)
-- [État de reprise](docs/REPRISE.md)
-- [Vision et règles](docs/VISION-ET-REGLES.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Planning](docs/PLANNING.md)
-- [Décisions](docs/decisions/README.md)
+La refonte est développée dans **arbrotest**, séparément du site de production. Elle n’est pas encore une nouvelle application généalogique utilisable : le code publié comporte un routeur et deux pages de démonstration.
 
-La documentation initiale synthétise la conversation des 7 et 8 novembre 2026. Elle ne constitue pas un audit du serveur ou du dépôt. Les preuves sont indiquées comme rapportées par l’utilisateur, vérifiées par un outil, ou encore attendues.
+## Commencer ici
+[Ouvrir le tableau de bord](docs/TABLEAU-DE-BORD.md) : le projet, sa situation et son prochain travail, en une lecture.
 
-Le code et les données de production ne sont pas remplacés par cette documentation.
+| Votre question | Référence |
+|---|---|
+| Que doit faire le produit ? | [Vision, scénarios et règles](docs/VISION-ET-REGLES.md) |
+| Qu’est-ce qui existe vraiment ? | [État et reprise](docs/REPRISE.md) |
+| Comment reprendre le développement ? | [Guide du développeur](docs/GUIDE-DEVELOPPEUR.md) |
+| Comment le système s’articule-t-il ? | [Architecture](docs/ARCHITECTURE.md) |
+| Pourquoi ce choix ? | [Décisions](docs/decisions/README.md) |
+| Dans quel ordre travailler ? | [Feuille de route](docs/PLANNING.md) |
+| Que s’est-il passé ? | [Journal](docs/JOURNAL.md) |
+| Comment démarrer une conversation ? | [req.md](req.md) |
+
+Cette édition est préparée depuis le dépôt vérifié au commit bd3be37 et la conversation fondatrice des 7 et 8 novembre 2026. Les anciens documents restent consultables dans Git. Les fonctionnalités décrites comme cibles ne sont pas présentées comme déjà codées.

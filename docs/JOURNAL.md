@@ -1,40 +1,33 @@
-# Journal du projet
+# Histoire utile du projet
 
-Synthèse initiale établie le 2026-11-08 depuis la conversation. Horaires en CET lorsqu’ils sont explicitement présents ; aucun hash de commit inventé.
+Le journal explique l’évolution ; Git conserve les anciennes éditions. Il n’est pas une copie des conversations.
 
-## 2026-11-07 — Besoin multi-arbres
-L’utilisateur demande la création d’arbres autonomes avec administration locale et conservation des droits de visite. Il précise ensuite l’interdiction des arbres doublons durables et la fusion en présence d’une identité commune confirmée. Les versions d’une personne doivent rester attribuées aux auteurs sous forme de calques.
+## 7 novembre 2026 — De plusieurs arbres à une généalogie qui converge
+Demande de création autonome et d’administration locale. Précision déterminante : pas d’arbres doublons permanents ; une identité commune confirmée implique une fusion après vérification des branches. Les versions restent des calques attribués aux auteurs. Voir ADR-0004 et ADR-0005.
 
-## 2026-11-07 — Environnement de refonte
-Choix d’un environnement séparé, puis du domaine `arbrotest.cque.fr`. Correction du nom de base de production : `arbroscope`, et non `arbro`. Le nom de base de refonte devient ensuite `arbrotest`.
+## 7–8 novembre — Une refonte séparée
+Choix d’arbrotest.cque.fr pour tout refondre sans modifier la production. Le nom de base de production est arbroscope, et non arbro. La base de refonte est ensuite nommée arbrotest. Les noms précédemment proposés ne sont pas des prescriptions.
 
-## 2026-11-08 — Architecture et installation
-L’utilisateur confirme vouloir une refonte complète. Une structure public/src/storage est proposée, puis une application responsive unique, puis deux interfaces. Ces revirements ne constituent pas plusieurs décisions validées équivalentes. La direction de travail finale est deux interfaces avec cœur commun ; le découpage fin et la racine web restent à examiner.
+## 8 novembre — Construction du socle
+Arborescence créée ; lien Apache et Syntax OK rapportés. Puis sorties HTTP : racine 302, pages app et desktop 200. Compte DB local et droits sur arbrotest.* rapportés. Chemin convenu des credentials hors projet. Cela ne prouve pas encore une connexion PHP ni un cloisonnement complet.
 
-L’utilisateur transmet : arborescence créée, lien sites-enabled, `apachectl configtest` avec Syntax OK ; première réponse 403 sur une racine sans index. Le diagnostic initial du 403 était plausible, pas prouvé uniquement par le code HTTP.
+## 8 novembre — Publication constatée
+- 2aece4e : routeur et pages mobile/PC, commit horodaté 08:02 UTC soit 09:02 CET.
+- bd3be37 : première documentation, commit horodaté 08:28 UTC soit 09:28 CET.
+Ces publications ont été vérifiées sur GitHub. Les premiers documents affirmaient encore « publication non confirmée » ; cette nouvelle édition corrige ce statut depuis la preuve disponible.
 
-## 2026-11-08 — 08:23 environ : tests HTTP
-Sorties transmises : racine 302 vers `/desktop/`, interfaces `/app/` et `/desktop/` en 200. Fail2ban déjà installé selon l’utilisateur. Ces preuves ne valident ni toutes les fonctions ni les règles Fail2ban effectives.
+## 8 novembre — Changer la qualité de la documentation
+L’utilisateur veut un support qui permette aux assistants et à un développeur de poursuivre le projet. La première édition était trop centrée sur les procédures et pas assez sur l’explication. Reprise demandée de A à Z : entrée lisible, état réel, architecture compréhensible, travail concret et passation.
 
-## 2026-11-08 — Base et identifiants
-Chemin retenu : `/var/www/sub-domains/db_ident_arbrotest.php`. Grants transmis : USAGE global et ALL PRIVILEGES sur `arbrotest.*` pour le compte local. Existence effective de la base et connexion PHP à confirmer. Aucun secret ni empreinte n’est recopié.
+L’édition actuelle est une livraison préparée sur bd3be37, pas encore constatée sur GitHub. Elle ne modifie pas le programme.
 
-## 2026-11-08 — Git
-Connecteur : dépôt privé `perplexgit/arbrotest` identifié ; il était vide lors de cette lecture. L’utilisateur initialise ensuite un dépôt local à métadonnées séparées, branche renommée main et remote origin. Quatre fichiers annoncés par dry-run ; accès HTTP `.git` : 403. Premier commit/push non confirmé.
-
-Correction : les crochets des liens dans la conversation peuvent provenir du rendu. Ne pas les traiter comme une preuve d’URL erronée dans le terminal.
-
-## 2026-11-08 — 09:07 à 09:16 : mémoire de projet
-Demande d’un historique formel, de décisions expliquées, d’un planning, de liens vers le code et de commentaires soignés. Accord pour des Markdown versionnés et un point d’entrée `req.md`. Livraison documentaire demandée ; installation et publication encore à confirmer.
-
-## Erreurs techniques à ne pas reproduire
-- Un GRANT peut viser une base inexistante ; il ne la crée pas.
-- FLUSH PRIVILEGES n’est pas nécessaire après CREATE USER/GRANT normaux.
-- Un compte ayant USAGE global peut avoir tous les droits sur une base précise.
-- Protéger tout api/ puis proposer un test HTTP dedans est incohérent.
-- Un Header HSTS ne prouve pas à lui seul la validité du certificat ; une requête curl HTTPS réussie sans contournement est une preuve plus pertinente, limitée au client testé.
-- Pas d’affirmation « sans risque » sur la seule séparation de dossiers et bases.
-- Les règles Apache et leur priorité doivent être testées, pas présumées sûres depuis un extrait.
+## Corrections de raisonnement à conserver
+- Les crochets d’une URL dans la conversation peuvent être un rendu et non une erreur du terminal.
+- Deux interfaces sont compatibles avec une racine public/ ; la précédente affirmation contraire était fausse.
+- Une proposition d’API ne peut pas être testée par HTTP si api/ est refusé par Apache.
+- USAGE global est compatible avec ALL sur une base ; un GRANT ne crée pas cette base. FLUSH PRIVILEGES n’est pas requis après les commandes normales de gestion des comptes.
+- Séparer les dossiers n’assure pas une isolation système totale.
+- Des scans bloqués ne prouvent ni intrusion réussie ni sécurité complète.
 
 ## Format des prochaines entrées
-Date, tâche/ADR, action, statut proposé/appliqué, fichiers, preuve ou commit, tests et résultat, problèmes, prochaine étape. Conserver les décisions remplacées et les échecs pertinents.
+Date, changement significatif, raison, tâche/décision, résultat et preuve, effet sur la suite. Pas de secrets, pas d’empreinte d’authentification, pas de transcription exhaustive.

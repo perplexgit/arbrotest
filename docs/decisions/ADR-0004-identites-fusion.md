@@ -1,25 +1,20 @@
-# ADR-0004 — Identités et fusion des arbres
+# ADR-0004 — Réunir les généalogies qui se recoupent
 
-Date : 2026-11-08 (formalisation de la conversation des 7–8 novembre).
-Statut : Exigence acceptée ; mécanisme à définir.
-Validation : échanges utilisateur ; la synthèse initiale reste à relire.
+Formalisation : 8 novembre 2026. Statut : Exigence retenue, mécanisme ouvert.
 
-## Contexte
-L’utilisateur refuse les arbres doublons durables et demande la fusion lors du partage confirmé d’une personne ou de sa propre appartenance.
+## Problème
+L’utilisateur refuse des doublons durables et demande la vérification des parties communes.
 
 ## Options
-Arbres indépendants avec copies ; arbres référencés mais toujours distincts ; convergence par fusion contrôlée.
+Copies indépendantes, fiche partagée avec arbres durablement séparés, convergence contrôlée.
 
-## Décision ou proposition
-Retenir la convergence après vérification. Une proposition de correspondance ne déclenche pas une fusion automatique.
+## Choix ou proposition
+Après confirmation de l’identité, examiner les branches et fusionner les arbres concernés.
 
-## Conséquences et limites
-Définir rapprochement, validation, examen des branches, conflits, gouvernance, confidentialité et récupération. Aucun algorithme ni modèle SQL définitif.
+## Conséquences
+Évite les copies durables mais impose validation, gestion des contradictions, gouvernance et correction d’erreur.
 
-## Vérification et liens
-T-004 ; T-009 ; SPEC-001
-Preuves de code et de tests : à compléter après vérification du dépôt et exécution.
-Aucun commit historique n’est inventé.
+## Questions restantes et vérification
+Un candidat n’est pas une identité confirmée. Le validateur, le rapport et les droits après fusion restent à définir.
 
-## Évolution
-Aucune décision remplaçante enregistrée. En cas de changement, ajouter une ADR liée et conserver celle-ci.
+[Document associé](../specifications/SPEC-001-regles-a-valider.md). L’existence de cette fiche ne prouve pas un code ou un test : consulter l’état de reprise et les preuves du travail correspondant. Une décision incompatible future doit être liée comme remplaçante.

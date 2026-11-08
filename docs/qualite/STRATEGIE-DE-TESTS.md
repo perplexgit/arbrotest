@@ -1,23 +1,23 @@
 # Stratégie de tests
 
-## Principe
-Distinguer tests proposés et résultats réellement exécutés. Enregistrer date, environnement, commande ou scénario, résultat attendu, résultat observé et commit quand connu.
+## Preuve attendue
+Date, environnement, référence du code, scénario, attendu, observé, limite. Séparer test proposé, test utilisateur et test exécuté par l’intervenant.
 
-## Niveaux prévus
-- Tests unitaires des règles métier.
-- Tests d’intégration DB et migrations sur base dédiée.
-- Tests HTTP de l’API, des permissions, des sessions et de la confidentialité.
-- Tests de parcours smartphone et PC, clavier, tactile et écrans intermédiaires.
-- Tests de migration, sauvegarde et restauration avant toute bascule.
+## Prototype
+Les commandes du guide développeur vérifient syntaxe et routage. Les réponses HTTP sur le domaine ont été transmises par l’utilisateur ; elles ne prouvent pas les futures autorisations.
 
-## Cas critiques à préparer
-- Visiteur d’un autre arbre sans pouvoir d’administration.
-- Identité semblable mais distincte ; identité confirmée avec branches communes.
-- Fusion avec contradictions parentales, unions multiples, cycles ou références invalides.
-- Contributeur conservant ses calques sans administration implicite des contributions d’autrui.
-- Reprise d’une fusion échouée et correction d’un rapprochement erroné.
-- Accès direct à médias privés, secrets, docs, .git et dossiers internes.
-- Session et données de production non affectées par les tests.
+## Avec les fonctionnalités
+- Tests unitaires des règles métier sur données fictives.
+- Intégration des contraintes DB et migrations.
+- API : authentification, autorisation, validation, erreurs et confidentialité.
+- Parcours smartphone, PC, tactile et clavier.
+- Fusion : rapport, validation, cohérence, échec partiel et correction d’une erreur.
+- Exploitation : sauvegarde restaurable et absence d’écritures de production.
 
-## Preuves initiales rapportées
-2026-11-08 : Syntax OK ; racine 302 vers desktop ; app et desktop 200 ; .git 403. Ces tests ne valident pas le modèle métier, les droits applicatifs ou l’isolation complète.
+## Cas à préparer
+Visiteur sans administration ; homonymes non fusionnés automatiquement ; branches communes contradictoires ; versions préservées ; média privé demandé directement ; erreur de rapprochement après contributions ; relation contestée dans un calcul.
+
+Les règles doivent être validées avant de figer les assertions. Un test ne doit pas devenir un moyen de faire adopter implicitement un choix métier.
+
+## Documentation
+Vérifier les liens, les statuts par rapport aux preuves et le chemin de lecture d’un nouvel arrivant. La qualité se juge à la reprise possible, pas au nombre de documents.

@@ -1,20 +1,22 @@
-# Conventions de code et commentaires
+# Code et documentation maintenables
 
-Statut : convention documentaire initiale, à enrichir avec le socle choisi. Aucun framework imposé.
+## Objectif
+Un autre développeur doit comprendre responsabilités, règles, effets et limites sans interroger l’auteur. Les commentaires expliquent surtout le pourquoi, pas la syntaxe.
 
-## Responsabilités
-Interfaces : présentation et interactions ; API : entrées/sorties HTTP ; cœur : règles métier ; configuration : initialisation. Les autorisations sont vérifiées côté serveur à chaque action sensible, pas seulement dans l’affichage.
+## Commenter utilement
+- Module : responsabilité, dépendances, limites et décisions associées.
+- Fonction importante : paramètres, résultat, erreurs et effets de bord.
+- Algorithme sensible : invariants, cas limites, bornes et justification.
+- Migration : prérequis, transformation et stratégie de récupération.
+- Référence métier : lien ou identifiant ADR/SPEC lorsqu’il explique un choix.
 
-## Commentaires attendus
-- Module : rôle, responsabilités, dépendances, règles de sécurité et liens ADR/SPEC pertinents.
-- Fonctions importantes : paramètres, résultat, erreurs et effets de bord ; types explicites lorsqu’ils sont établis.
-- Algorithmes : invariants, décisions non évidentes, cas limites et raisons des bornes.
-- Migrations : objectif, prérequis, effets sur les données et procédure de récupération.
-- Ne pas paraphraser chaque instruction. Ne jamais ajouter de secrets ou d’informations personnelles dans les commentaires.
-- Actualiser code, commentaires et documents ensemble.
+Ne jamais inclure de secrets, de données familiales ou de commentaire qui promet une sécurité non implémentée. Mettre commentaires et code à jour ensemble.
 
-## Format de référence
-`Voir ADR-0004 et SPEC-001 : une similitude n’autorise pas une fusion silencieuse.`
+## Qualité de contribution
+Contrôles serveur, validation, gestion des erreurs non révélatrice, responsabilités séparées et tests de refus. Ne pas dupliquer les règles entre mobile et PC.
 
-## Revues
-Vérifier lisibilité, validation des entrées, permissions, confidentialité, transactions si nécessaires, erreurs non révélatrices, tests et conséquences sur les deux interfaces. Les choix précis deviennent des ADR lorsqu’ils structurent le projet.
+## Une information, une référence
+Besoin dans Vision ; architecture dans Architecture ; pourquoi dans ADR ; état dans Reprise ; action et passation dans Travail en cours ; événement dans Journal. Les autres documents pointent vers la référence plutôt que répéter son statut.
+
+## Fin d’intervention
+Relire code, tests et documents touchés. Écrire ce qui est fait, non fait, testé et attendu. Ne pas obliger à modifier tous les Markdown pour une correction locale. Créer de nouveaux documents seulement pour une vraie question autonome et durable.

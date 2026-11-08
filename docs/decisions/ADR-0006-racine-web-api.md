@@ -1,25 +1,20 @@
-# ADR-0006 — Racine web et exposition HTTP
+# ADR-0006 — Établir une frontière HTTP cohérente
 
-Date : 2026-11-08 (formalisation de la conversation des 7–8 novembre).
-Statut : Proposée ; correction prioritaire.
-Validation : échanges utilisateur ; la synthèse initiale reste à relire.
+Formalisation : 8 novembre 2026. Statut : Arbitrage ouvert.
 
-## Contexte
-Les snippets successifs contiennent des contradictions : API inaccessible, dérivés photo publics malgré droits annoncés, abandon injustifié de public/.
+## Problème
+Les premiers snippets exposent la racine projet et bloquent l’API prévue ; ils doivent être rendus cohérents.
 
 ## Options
-Racine projet avec refus explicites ; public/ contenant les deux interfaces et les points d’entrée.
+Racine projet avec refus explicites, ou public/ minimal contenant les deux interfaces et points d’entrée.
 
-## Décision ou proposition
-Réexaminer une racine public/ minimale tout en conservant les deux interfaces. Ne pas déplacer automatiquement le code existant avant audit et accord.
+## Choix ou proposition
+Évaluer public/ et préparer une migration avant déplacement. Ne pas confondre organisation HTTP et ergonomie.
 
-## Conséquences et limites
-Les deux modèles peuvent servir deux interfaces. Protéger aussi les documents nouvellement créés et les fichiers cachés ; vérifier les règles effectives et les handlers PHP.
+## Conséquences
+Moins de fichiers exposés par défaut, mais autorisations et configuration PHP restent nécessaires.
 
-## Vérification et liens
-T-002 ; T-003 ; ARCHITECTURE.md
-Preuves de code et de tests : à compléter après vérification du dépôt et exécution.
-Aucun commit historique n’est inventé.
+## Questions restantes et vérification
+Relire la configuration effective, choisir les routes et tester les refus, sessions et accès médias.
 
-## Évolution
-Aucune décision remplaçante enregistrée. En cas de changement, ajouter une ADR liée et conserver celle-ci.
+[Document associé](../ARCHITECTURE.md). L’existence de cette fiche ne prouve pas un code ou un test : consulter l’état de reprise et les preuves du travail correspondant. Une décision incompatible future doit être liée comme remplaçante.

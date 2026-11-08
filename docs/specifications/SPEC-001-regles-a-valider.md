@@ -1,16 +1,21 @@
-# SPEC-001 — Règles structurantes à valider
+# SPEC-001 — Rendre les règles structurantes non ambiguës
 
-Statut : questions ouvertes ; lié à T-004, ADR-0004 et ADR-0005.
+Statut : atelier à mener, pas une spécification déjà approuvée. Se reporter au chantier métier de Travail en cours.
 
-1. Que signifie « un utilisateur dans un arbre » : appartenance de sa fiche généalogique, affiliation de gestion, ou les deux ? Comment distinguer les visiteurs et contributeurs invités ?
-2. Comment confirmer que deux fiches représentent la même personne ? Qui décide en cas de désaccord ? Aucun score de similitude ne vaut preuve automatique.
-3. Pendant la vérification, comment représenter les candidats doublons sans les traiter comme un état final acceptable ?
-4. Après fusion d’arbres, qui administre quoi ? Comment conserver les droits existants et empêcher une élévation implicite ?
-5. Que contient un calque : fiche entière, champs, relations, sources, médias ? Qui peut modifier, retirer ou corriger une contribution ?
-6. Que voit-on si deux calques contredisent une date, un parent ou une union ? Comment les calculs de parenté utilisent-ils des relations contestées ?
-7. Comment revenir sur un rapprochement erroné après de nouvelles contributions ? Quelles garanties de journal et de conservation ?
-8. Comment protéger les personnes vivantes, restreindre les visites et éviter les fuites par la recherche de doublons ?
-9. Comment gérer une relation ajoutée entre deux arbres sans fiche commune préexistante, ou une suppression qui déconnecte un arbre ?
-10. Quelles données existantes, dont les enregistrements historiques `#mariage`, doivent être interprétées lors de l’import ? Leur structure doit être vérifiée dans la source avant migration.
+| Sujet | Question à trancher | Effet sur la conception |
+|---|---|---|
+| Appartenance | Compte, personne, gestion : quel lien ? | Cardinalités et périmètres de droits |
+| Identité | Qui confirme et avec quelles preuves visibles ? | Workflow et confidentialité |
+| Attente | Que peut-on saisir pendant la vérification ? | Doublons candidats et blocages |
+| Réunion | Qui valide le rapport et administre ensuite ? | Autorisations et gouvernance |
+| Calque | Fiche entière, champs ou assertions ? | Structure et versions |
+| Contradiction | Que montrent les vues et utilisent les calculs ? | Synthèse et moteur de relations |
+| Correction | Comment défaire une erreur après contributions ? | Historique et récupération |
+| Déconnexion | Que devient un ensemble séparé par suppression de lien ? | Définition formelle d’arbre |
+| Personnes vivantes | Qui voit et recherche quoi ? | Tous les accès et suggestions |
 
-Livrable attendu : règles approuvées, exemples contradictoires résolus et critères de test, avant T-005.
+## Livrable
+Réponses datées aux six scénarios du chantier métier, règles retenues et critères de test ; questions différées clairement isolées. Ne pas présenter une proposition technique comme une décision de l’utilisateur.
+
+## Import futur
+Les enregistrements historiques, notamment #mariage, devront être compris depuis le code et les données source avant conversion ; aucune structure supposée ne doit être importée aveuglément.

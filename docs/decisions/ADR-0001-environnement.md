@@ -1,25 +1,20 @@
-# ADR-0001 — Environnement de refonte séparé
+# ADR-0001 — Isoler la refonte
 
-Date : 2026-11-08 (formalisation de la conversation des 7–8 novembre).
-Statut : Acceptée.
-Validation : échanges utilisateur ; la synthèse initiale reste à relire.
+Formalisation : 8 novembre 2026. Statut : Retenu.
 
-## Contexte
-L’utilisateur a choisi arbrotest.cque.fr pour tout refondre sans casser la production.
+## Problème
+La refonte touche les données et les droits ; elle ne doit pas casser le site en service.
 
 ## Options
-Modifier directement la production ; dupliquer app2 ; créer un environnement dédié.
+Modifier la production, app2 sous le même site, ou environnement dédié.
 
-## Décision ou proposition
-Environnement dédié arbrotest ; base arbrotest distincte de arbroscope.
+## Choix ou proposition
+Arbrotest est le chantier séparé, avec sa base arbrotest ; arbroscope reste la production.
 
-## Conséquences et limites
-Autorise la refonte progressive. Nécessite une configuration, des secrets, des médias et des sessions distincts ; l’isolation système doit encore être vérifiée.
+## Conséquences
+Permet une évolution progressive ; exige d’établir les accès et les écritures réels. Dossiers et base distincts ne sont pas une barrière système absolue.
 
-## Vérification et liens
-T-002 ; exploitation/ENVIRONNEMENTS.md
-Preuves de code et de tests : à compléter après vérification du dépôt et exécution.
-Aucun commit historique n’est inventé.
+## Questions restantes et vérification
+Vérifier le niveau d’isolation et la récupération dans le chantier technique.
 
-## Évolution
-Aucune décision remplaçante enregistrée. En cas de changement, ajouter une ADR liée et conserver celle-ci.
+[Document associé](../exploitation/ENVIRONNEMENTS.md). L’existence de cette fiche ne prouve pas un code ou un test : consulter l’état de reprise et les preuves du travail correspondant. Une décision incompatible future doit être liée comme remplaçante.

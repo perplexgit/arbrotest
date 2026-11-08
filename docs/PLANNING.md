@@ -1,22 +1,24 @@
-# Planning et tâches
+# Feuille de route
 
-Pas de dates prévisionnelles engagées : jalons dépendant de critères de validation. Les dates du journal sont des dates d’événements, pas des promesses.
+Ordre de travail et critères de passage ; pas de calendrier inventé. L’état courant est dans Reprise, la prochaine action dans Travail en cours.
 
-| ID | Tâche | Statut initial | Dépendance | Critère de clôture |
-|---|---|---|---|---|
-| T-001 | Documentation initiale | Préparée, non publiée | — | Relecture utilisateur, commit et présence distante vérifiés |
-| T-002 | État des lieux serveur et Git | À faire | T-001 | Conf réel et fichiers relus, état Git distant confirmé |
-| T-003 | Socle et sécurité | À faire | T-002 | API cohérente, stockage privé, sessions et permissions testés |
-| T-004 | Règles identité/fusion/calques | À faire | T-001 | Spécification et décisions explicitement validées |
-| T-005 | Modèle de données et migrations | Bloquée | T-003, T-004 | Schéma relu, tests et restauration validés |
-| T-006 | Premier parcours compte/arbre/personne | À faire | T-005 | Parcours et droits testés sur les deux interfaces |
-| T-007 | Filiations, unions, navigation | À faire | T-006 | Relations et affichage testés, cas limites couverts |
-| T-008 | Médias, sources et calques | À faire | T-004, T-006 | Attribution, visibilité et conflits testés |
-| T-009 | Rapprochement et fusion contrôlée | À faire | T-007, T-008 | Rapport de comparaison, validation, atomicité et récupération testés |
-| T-010 | Import et préparation de production | À faire | T-009 | Import répétable, rapprochements contrôlés, sauvegarde et retour arrière testés |
+| Étape | Résultat attendu | Pour passer à la suite |
+|---|---|---|
+| T-001 puis T-011 : mémoire de projet | Documentation compréhensible et reliée au réel | Première édition publiée ; nouvelle édition relue et vérifiée après livraison |
+| T-002/T-003 : socle | Configuration et accès cohérents | Points d’entrée, sessions, secrets et connexion de test vérifiés |
+| T-004 : règles métier | Scénarios d’identité/fusion/calques résolus | Règles structurantes acceptées |
+| T-005 : données | Schéma et migrations | Contraintes, cas limites et restauration testés sur base dédiée |
+| T-006 : premier parcours | Compte, démarrage et première personne | Parcours et autorisations démontrés sur les deux usages |
+| T-007 : relations | Filiations, unions et navigation | Cas pertinents et incohérences testés |
+| T-008 : contributions | Calques, sources et médias | Versions, droits et visibilité vérifiés |
+| T-009 : convergence | Rapprochement et fusion contrôlée | Comparaison, validation, cohérence et récupération démontrées |
+| T-010 : reprise et production | Import contrôlé et préparation de bascule | Import répétable, sauvegarde, comparaison et retour arrière |
 
-## Format d’une tâche
-ID, objectif, statut, responsable/session, dépendances, fichiers, risques, critères d’acceptation, preuves, décision liée et prochaine action.
+## Pourquoi cet ordre
+La façon de fusionner et de préserver les versions peut changer le modèle de données. Elle doit précéder les tables définitives. L’étude du serveur peut avancer parallèlement à cette clarification métier.
 
-## Règles
-Une tâche proposée n’est pas engagée ; une tâche codée n’est pas nécessairement testée. Ne pas annoncer de pourcentage d’avancement sans base mesurable. Tout changement de périmètre explicite ses effets sur le planning.
+## Ce qui est vraiment planifié maintenant
+Les deux premiers chantiers détaillés se trouvent dans [Travail en cours](TRAVAIL-EN-COURS.md). Les étapes suivantes sont des jalons à affiner, pas des lots prêts à coder ni des durées engagées.
+
+## Changer le planning
+Expliquer le changement de priorité ou périmètre et ses dépendances. Une estimation future doit mentionner ses hypothèses. Ne pas publier un pourcentage sans méthode de calcul utile.

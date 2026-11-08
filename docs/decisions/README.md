@@ -1,16 +1,15 @@
-# Registre des décisions
+# Registre des choix et de leurs raisons
 
-Une ADR décrit un choix, son contexte, les alternatives et ses conséquences. Statuts : proposée, acceptée, rejetée, remplacée. Une nouvelle décision ne doit pas effacer la justification de l’ancienne.
+Une ADR conserve un choix structurant, les alternatives et ses conséquences. L’architecture décrit le système ; les décisions expliquent pourquoi.
 
-| ID | Objet | Statut initial |
+| ADR | Sujet | Portée de l’accord |
 |---|---|---|
-| [ADR-0001](ADR-0001-environnement.md) | Environnement de refonte séparé | Acceptée |
-| [ADR-0002](ADR-0002-interfaces.md) | Interfaces et cœur commun | Acceptée comme direction ; détails ouverts |
-| [ADR-0003](ADR-0003-photos.md) | Stockage et accès aux médias | Proposée |
-| [ADR-0004](ADR-0004-identites-fusion.md) | Identités et fusion des arbres | Exigence acceptée ; mécanisme ouvert |
-| [ADR-0005](ADR-0005-calques.md) | Contributions et calques | Exigence acceptée ; modèle ouvert |
-| [ADR-0006](ADR-0006-racine-web-api.md) | Racine web et exposition HTTP | Proposée |
-| [ADR-0007](ADR-0007-documentation.md) | Documentation versionnée et req.md | Acceptée |
+| [0001](ADR-0001-environnement.md) | Refonte séparée | Retenu |
+| [0002](ADR-0002-interfaces.md) | Interfaces et cœur commun | Direction retenue, détails ouverts |
+| [0003](ADR-0003-photos.md) | Médias | Proposition à instruire |
+| [0004](ADR-0004-identites-fusion.md) | Fusion des ensembles | Exigence retenue, mécanisme ouvert |
+| [0005](ADR-0005-calques.md) | Contributions d’auteurs | Exigence retenue, modèle ouvert |
+| [0006](ADR-0006-racine-web-api.md) | Frontière web et API | Arbitrage ouvert |
+| [0007](ADR-0007-documentation.md) | Mémoire et reprise | Principe retenu, présentation reconstruite |
 
-## Modèle
-ID / titre ; date ; statut ; validation ; contexte ; options ; choix ; justification ; conséquences/risques ; liens vers spécifications, code, tests et commits ; décision remplacée/remplaçante.
+Une précision compatible est datée dans la fiche. Un changement qui contredit une décision acceptée reçoit une nouvelle ADR et remplace explicitement l’ancienne sans effacer sa justification. Une idée dans un schéma ne vaut pas validation.

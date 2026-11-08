@@ -1,25 +1,20 @@
-# ADR-0003 — Stockage et accès aux médias
+# ADR-0003 — Protéger et attribuer les médias
 
-Date : 2026-11-08 (formalisation de la conversation des 7–8 novembre).
-Statut : Proposée.
-Validation : échanges utilisateur ; la synthèse initiale reste à relire.
+Formalisation : 8 novembre 2026. Statut : Proposition.
 
-## Contexte
-Refonte complète demandée ; ne pas imposer le stockage historique genealogie/img.
+## Problème
+Les photos devront respecter la confidentialité et les contributions. Le chemin historique n’est pas une contrainte de la refonte.
 
 ## Options
-Dossiers publics ; fichiers privés servis avec contrôle ; stockage externe.
+Dossiers publics, stockage privé servi après contrôle, service externe.
 
-## Décision ou proposition
-Aucun mécanisme définitif adopté. Proposition : originaux et dérivés privés, fichiers référencés et attribués, accès contrôlé.
+## Choix ou proposition
+Étudier originaux et dérivés privés, référencés et attribués, avec contrôle serveur avant lecture.
 
-## Conséquences et limites
-Concevoir confidentialité, métadonnées, limites upload, traitement, conservation, suppression, sauvegarde et correspondance lors des fusions. Ne pas partager en écriture les photos de production.
+## Conséquences
+Gestion plus explicite du cache, des traitements et du stockage ; ne pas confondre une variante de fichier avec une nouvelle contribution.
 
-## Vérification et liens
-T-008 ; SPEC-001
-Preuves de code et de tests : à compléter après vérification du dépôt et exécution.
-Aucun commit historique n’est inventé.
+## Questions restantes et vérification
+Visibilité, photo principale, rétention, suppression et dédoublonnage ouverts ; aucun partage en écriture de production.
 
-## Évolution
-Aucune décision remplaçante enregistrée. En cas de changement, ajouter une ADR liée et conserver celle-ci.
+[Document associé](../ARCHITECTURE.md). L’existence de cette fiche ne prouve pas un code ou un test : consulter l’état de reprise et les preuves du travail correspondant. Une décision incompatible future doit être liée comme remplaçante.

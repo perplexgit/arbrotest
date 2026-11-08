@@ -1,25 +1,20 @@
-# ADR-0005 — Contributions et calques par auteur
+# ADR-0005 — Conserver les versions et leurs auteurs
 
-Date : 2026-11-08 (formalisation de la conversation des 7–8 novembre).
-Statut : Exigence acceptée ; modèle à définir.
-Validation : échanges utilisateur ; la synthèse initiale reste à relire.
+Formalisation : 8 novembre 2026. Statut : Exigence retenue, modèle ouvert.
 
-## Contexte
-Plusieurs versions d’une même personne doivent coexister sans écrasement et rester attribuées.
+## Problème
+Les versions d’une personne ne doivent pas être écrasées par la fusion.
 
 ## Options
-Dernière modification gagnante ; fiche de référence imposée ; calques de contributions.
+Dernière écriture gagnante, valeur imposée, contributions superposables.
 
-## Décision ou proposition
-Conserver le principe des calques appartenant aux auteurs. Granularité et règles d’affichage non validées.
+## Choix ou proposition
+Conserver le principe des calques appartenant à leurs auteurs, sans transfert implicite de maîtrise après fusion.
 
-## Conséquences et limites
-Ne pas présumer qu’un administrateur fusionnant les arbres acquiert les droits sur les calques. Définir sources, corrections, relations contradictoires et calculs.
+## Conséquences
+Préserve provenance et différences ; demande une synthèse lisible et un traitement des relations contradictoires.
 
-## Vérification et liens
-T-004 ; T-008 ; SPEC-001
-Preuves de code et de tests : à compléter après vérification du dépôt et exécution.
-Aucun commit historique n’est inventé.
+## Questions restantes et vérification
+Granularité, droits de correction, affichage et usage dans les calculs ouverts. Aucune fiche canonique imposée.
 
-## Évolution
-Aucune décision remplaçante enregistrée. En cas de changement, ajouter une ADR liée et conserver celle-ci.
+[Document associé](../specifications/SPEC-001-regles-a-valider.md). L’existence de cette fiche ne prouve pas un code ou un test : consulter l’état de reprise et les preuves du travail correspondant. Une décision incompatible future doit être liée comme remplaçante.
