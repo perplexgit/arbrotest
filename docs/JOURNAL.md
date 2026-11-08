@@ -19,7 +19,10 @@ Ces publications ont été vérifiées sur GitHub. Les premiers documents affirm
 ## 8 novembre — Changer la qualité de la documentation
 L’utilisateur veut un support qui permette aux assistants et à un développeur de poursuivre le projet. La première édition était trop centrée sur les procédures et pas assez sur l’explication. Reprise demandée de A à Z : entrée lisible, état réel, architecture compréhensible, travail concret et passation.
 
-L’édition actuelle est une livraison préparée sur bd3be37, pas encore constatée sur GitHub. Elle ne modifie pas le programme.
+La reconstruction a ensuite été publiée dans fbe567f le 8 novembre à 11:34 CET. La règle de documentation obligatoire a été ajoutée à req.md dans 0a14c94 à 11:40 CET. Les deux changements ont été constatés sur GitHub lors de la revue suivante ; aucun changement PHP n’est inclus dans la reconstruction documentaire.
+
+## 8 novembre — Revue du dépôt au commit 0a14c94
+La revue confirme req.md et la reconstruction ; elle relève quatre statuts de publication à actualiser. Le prototype reste un routeur et deux pages de démonstration. Configuration Apache effective, connexion DB et sécurité des sessions restent à établir dans T-002. Le [compte rendu](revues/2026-11-08.md) distingue constats, limites et priorités. Les corrections documentaires de cette revue sont préparées pour application locale, sans écriture distante.
 
 ## Corrections de raisonnement à conserver
 - Les crochets d’une URL dans la conversation peuvent être un rendu et non une erreur du terminal.

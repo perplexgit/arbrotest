@@ -14,7 +14,7 @@ La réunion ne doit pas effacer les différences : les versions des personnes so
 ## 2. La situation réelle
 Le site de production reste en place. Le chantier arbrotest dispose d’un routeur et de deux écrans de démonstration. Les comptes, les fiches généalogiques, les calques et les fusions ne sont pas encore développés dans le code publié.
 
-Le premier code et la première documentation sont bien publiés sur GitHub : 2aece4e et bd3be37. Cette reconstruction documentaire est préparée sur ce dernier commit ; sa publication sera à vérifier après application.
+Le premier code (2aece4e), la première documentation (bd3be37), sa reconstruction (fbe567f) et la règle de mise à jour obligatoire dans req.md (0a14c94) sont publiés et ont été contrôlés sur GitHub le 8 novembre 2026. La publication technique est vérifiée ; la qualité documentaire reste à apprécier à l’usage. Voir la [revue du dépôt](revues/2026-11-08.md).
 
 L’[état de référence](REPRISE.md) contient les preuves et limites, sans obliger à les répéter dans chaque document.
 

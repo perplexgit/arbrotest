@@ -1,6 +1,6 @@
 # État réel — point de référence unique
 
-Contrôle GitHub du 8 novembre 2026 : HEAD observé `bd3be37ab2bd09b566863390d94de83a7ad9ff07`. Cette édition documentaire est préparée sur cette base ; elle n’est pas présumée déjà publiée.
+Contrôle GitHub du 8 novembre 2026 : référence observée `0a14c94fbce2ffbc37212b1dd858a3160d2ef42a`. La reconstruction documentaire fbe567f et l’ajout de la règle obligatoire dans req.md sont publiés et relus. Cette preuve concerne le dépôt distant, pas la configuration effective du serveur.
 
 | Élément | État constaté | Preuve et limite |
 |---|---|---|
@@ -16,7 +16,8 @@ Contrôle GitHub du 8 novembre 2026 : HEAD observé `bd3be37ab2bd09b566863390d94
 | Métier | Non implémenté dans le code publié | Pas de comptes, personnes, relations, calques, médias ou fusion |
 | Sessions | Démarrage dans le routeur | Pas d’initialisation commune ni d’isolation démontrée par le code |
 | Tests automatisés | Non présents dans l’état examiné | Les contrôles décrits sont manuels ou proposés |
-| Nouvelle documentation | Livraison préparée | Application, publication et relecture à confirmer |
+| Nouvelle documentation | Publiée et relue | Reconstruction fbe567f ; lecture ciblée au commit 0a14c94 ; utilité à confirmer en situation de reprise |
+| Documentation obligatoire | Publiée | Ajout à req.md dans 0a14c94, contenu relu |
 
 ## Continuité
 [Travail en cours](TRAVAIL-EN-COURS.md) est la passation opérationnelle. [Planning](PLANNING.md) donne l’ordre des livrables. Ne pas recopier ces statuts dans tous les documents.

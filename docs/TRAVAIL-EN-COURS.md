@@ -1,7 +1,7 @@
 # Travail en cours et passation
 
 ## Révision documentaire T-011
-Situation : contenu préparé depuis bd3be37. L’utilisateur applique et publie ; la version distante devra être contrôlée. Ne modifie pas PHP, Apache ou DB. Réussite : une nouvelle personne comprend le produit, l’existant, les choix et la prochaine action depuis les pages d’entrée.
+Situation : reconstruction publiée dans fbe567f, relue sur GitHub au commit 0a14c94 le 8 novembre 2026. La règle documentaire obligatoire est également publiée dans req.md. Aucune modification PHP, Apache ou DB par ces changements documentaires. Publication et lecture ciblée vérifiées ; le critère de qualité reste l’usage réel par une nouvelle session ou un développeur. Voir la [revue](revues/2026-11-08.md).
 
 ## Chantier technique
 ID : T-002, suivi de T-003 pour les corrections acceptées. Prêt à ouvrir.
