@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 
-session_start();
+// Initialisation commune avant les en-tetes et la selection de vue.
+require_once dirname(__DIR__) . '/core/bootstrap.php';
 
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 

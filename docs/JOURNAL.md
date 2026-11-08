@@ -40,3 +40,6 @@ Date, changement significatif, raison, tâche/décision, résultat et preuve, ef
 
 ## 8 novembre, vers 15:59 CET — public/ servi et testé
 L’utilisateur fournit Syntax OK, rechargement réussi, sonde public exacte, redirection HTTP 301, racine 302 vers desktop et vers app pour iPhone, HTML des deux vues, refus/absence sur les chemins internes. La finalisation locale vérifie encore sonde et pages avant de retirer les anciennes copies, puis corrige les liens et conserve la configuration de référence. Pas de changement DB ou de session. Publication du nettoyage à constater ; voir exploitation/VALIDATION-PUBLIC-2026-11-08.md.
+
+## 8 novembre, apres 16:15 CET — Preparation du socle PHP commun
+L'utilisateur transmet un depot propre sur 3ca55db, credentials lisibles par apache et dossier sessions inscriptible au sens Unix. Le pool www fonctionne sous apache. SELinux affiche httpd_sys_content_t pour sessions ; credentials en 644. Preparation de corrections ciblees, de l'initialisation commune et du diagnostic DB CLI sans ecriture. Code commente et documents livres ensemble ; execution serveur et connexion reelle non encore validees.

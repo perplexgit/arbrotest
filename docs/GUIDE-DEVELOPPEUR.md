@@ -47,3 +47,6 @@ Petits changements relisibles ; commentaires sur les raisons et cas limites ; te
 
 ## Où ranger une connaissance
 Besoin : Vision ; structure : Architecture ; justification : ADR ; installation : Exploitation ; avancement et preuves : Reprise ; action et passation : Travail en cours ; événement durable : Journal.
+
+## Initialisation et diagnostic prive
+Charger core/bootstrap.php avec require_once avant affichage. Les entrees publiees dans ce lot le font deja. Configuration non secrete et secrets sont separes ; consulter [SOCLE-PHP](exploitation/SOCLE-PHP.md). Test DB : sudo -u apache php /var/www/sub-domains/arbrotest/bin/check-db.php. Ne pas copier ce diagnostic dans public/. Le cookie etant Secure, les tests locaux HTTP ne verifient pas sa persistance ; utiliser HTTPS pour ces tests. Ne pas partager de valeur de cookie.

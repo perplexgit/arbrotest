@@ -48,3 +48,6 @@ Créer des fiches séparées quand plusieurs travaux réellement actifs rendent 
 
 ## Passation après bascule public/
 Résultat utilisateur : syntaxe et rechargement réussis ; nouvelle racine prouvée par sonde ; URL conservées ; PHP exécuté ; aucun contenu interne sur les chemins testés. Finalisation locale : retrait des trois originaux et de la sonde après recontrôle. Prochaine action : relire le diff, publier puis vérifier GitHub. Ensuite : initialisation PHP commune, paramètres de session et test DB privé, sans schéma métier. [Validation détaillée](exploitation/VALIDATION-PUBLIC-2026-11-08.md).
+
+## T-003 — Initialisation commune, sessions et DB
+La migration public/ est publiee dans 3ca55db. Lot courant : bootstrap commun aux trois entrees, configuration non secrete, session ARBROTESTSESSID et connexion PDO paresseuse a arbrotest ; test DB CLI prive. Les constats utilisateur montrent credentials 644 et sessions httpd_sys_content_t : corrections ciblees fournies, execution non presume. Tests attendus : lint, connexion en lecture seule, pages HTTP et cookie masque, persistance de preference. Aucun schema metier ni authentification. Prochaine action : appliquer les permissions/contextes puis le lot et transmettre les resultats ; ne pas marquer T-003 termine avant validation. [SOCLE-PHP](exploitation/SOCLE-PHP.md).

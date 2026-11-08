@@ -56,3 +56,6 @@ Le serveur contrôle le droit de consulter la ressource avant de servir le fichi
 
 ## Implantation publique validée
 DocumentRoot : /var/www/sub-domains/arbrotest/public. Seuls public/index.php, public/app/ et public/desktop/ servent les vues ; public/api/ est réservé et vide. core, config, migrations, storage et docs restent hors racine web. La configuration de référence est [versionnée](exploitation/apache/arbrotest.conf) ; elle ne se déploie pas automatiquement. Les fonctions métier et la centralisation de session restent à construire.
+
+## Socle PHP commun — lot prepare apres public/
+Les trois entrees chargent core/bootstrap.php ; config/config.php contient les parametres non secrets. Database ouvre PDO a la demande ; bin/check-db.php teste la DB hors web. Le code commun ne se connecte pas a la base pour les pages de demonstration. Les details, limites et tests sont dans [SOCLE-PHP](exploitation/SOCLE-PHP.md). Ce lot ne cree ni authentification ni tables ; son fonctionnement serveur reste a tester.
