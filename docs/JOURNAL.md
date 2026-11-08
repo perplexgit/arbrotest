@@ -43,3 +43,10 @@ L’utilisateur fournit Syntax OK, rechargement réussi, sonde public exacte, re
 
 ## 8 novembre, apres 16:15 CET — Preparation du socle PHP commun
 L'utilisateur transmet un depot propre sur 3ca55db, credentials lisibles par apache et dossier sessions inscriptible au sens Unix. Le pool www fonctionne sous apache. SELinux affiche httpd_sys_content_t pour sessions ; credentials en 644. Preparation de corrections ciblees, de l'initialisation commune et du diagnostic DB CLI sans ecriture. Code commente et documents livres ensemble ; execution serveur et connexion reelle non encore validees.
+
+## 8 novembre — socle publié et règles d’import précisées
+Socle PHP publié dans 1b8ffeb, constaté sur GitHub. Les tests CLI DB et les réponses web sont fournis par l’utilisateur ; relecture des quatre fichiers centraux, sans audit dynamique.
+
+Après abandon de la proposition d’arbres sanguins exclusifs, l’utilisateur confirme une fiche unique et des contributions superposables. Il exige import/export GEDCOM et accepte de garder les désaccords sans écrasement. À 17:23 CET : choix 1B (proposition par importateur, confirmation par habilité), 2A (administration générale faute de responsable) et 3A (visibilité immédiate aux lecteurs autorisés après intégration). GEDCOM 7/5.5.1, GEDZIP, synthèse et mécanismes de reprise restent des propositions ou questions ouvertes.
+
+Mise à jour documentaire préparée ; pas de modification PHP/SQL ni d’écriture GitHub directe. Les décisions ne prouvent pas une fonctionnalité existante.

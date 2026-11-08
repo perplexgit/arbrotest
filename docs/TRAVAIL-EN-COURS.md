@@ -16,7 +16,7 @@ Carte des points d’entrée et dossiers privés ; proposition motivée sur la r
 Les interfaces fonctionnent ; l’API prévue n’est pas bloquée contradictoirement ; les secrets, docs et fichiers privés ne sont pas servis ; la connexion vise arbrotest uniquement ; aucune production modifiée ; résultats observés distingués de l’inspection de code.
 
 ## Chantier metier
-ID : T-004. Prêt à ouvrir en parallèle de l’étude technique ; pas de modification SQL dans cet atelier.
+ID : T-004. En cours : fiche unique, GEDCOM requis, conservation des divergences et choix 1B/2A/3A validés ; rôle habilité et autres règles à préciser. Pas de modification SQL dans cet atelier.
 
 ### Objectif
 Transformer six cas en règles acceptées, avec les conséquences explicites.
@@ -51,3 +51,11 @@ Résultat utilisateur : syntaxe et rechargement réussis ; nouvelle racine prouv
 
 ## T-003 — Initialisation commune, sessions et DB
 La migration public/ est publiee dans 3ca55db. Lot courant : bootstrap commun aux trois entrees, configuration non secrete, session ARBROTESTSESSID et connexion PDO paresseuse a arbrotest ; test DB CLI prive. Les constats utilisateur montrent credentials 644 et sessions httpd_sys_content_t : corrections ciblees fournies, execution non presume. Tests attendus : lint, connexion en lecture seule, pages HTTP et cookie masque, persistance de preference. Aucun schema metier ni authentification. Prochaine action : appliquer les permissions/contextes puis le lot et transmettre les resultats ; ne pas marquer T-003 termine avant validation. [SOCLE-PHP](exploitation/SOCLE-PHP.md).
+
+## T-004 — Avancement au 8 novembre, 17:23 CET
+Fiche unique et conservation des divergences confirmées ; import/export GEDCOM requis. Choix 1B, 2A, 3A acceptés : confirmation d’identité par habilité, recours à l’administration générale sans responsable, visibilité immédiate aux lecteurs autorisés après intégration. Les pièces [ADR-0008](decisions/ADR-0008-identite-contributions.md), [ADR-0009](decisions/ADR-0009-gedcom.md) et SPEC-001 portent les détails.
+
+Prochaine question : qui possède l’habilitation de confirmation et que faire si l’importateur la possède lui-même ? Puis synthèse d’affichage, correction/retrait, relations contestées et récupération. Pas de schéma métier créé.
+
+## Relecture du socle publié
+Commit 1b8ffeb constaté sur GitHub. bootstrap, configuration, Database et check-db relus par l’assistant. Tests utilisateur : DB CLI sous apache et SELECT de contrôle OK ; cookie ARBROTESTSESSID avec Secure/HttpOnly/SameSite=Lax ; HTML des deux interfaces reçu. Pas de preuve nouvelle de DB sous FPM ni de persistance multi-requêtes dans les résultats disponibles. Les étapes de publication du socle précédemment annoncées comme à faire sont dépassées par ce constat.

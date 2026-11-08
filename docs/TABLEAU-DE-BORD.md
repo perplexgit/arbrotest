@@ -58,3 +58,6 @@ Lisez les règles, l’état réel, puis le [guide développeur](GUIDE-DEVELOPPE
 - [Travail en cours](TRAVAIL-EN-COURS.md) : le point de passage entre sessions.
 - [Méthode de contribution](qualite/CONVENTIONS-DE-CODE.md) : code, commentaires et mise à jour ciblée.
 - [req.md](../req.md) : entrée courte pour une nouvelle conversation.
+
+## Derniers arbitrages métier — 8 novembre, 17:23 CET
+Fiche unique, contributions et divergences conservées ; import/export GEDCOM requis. Rapprochement proposé par l’importateur et confirmé par habilité ; sans responsable, attente de l’administration générale ; après intégration autorisée, visibilité immédiate des contributions aux lecteurs déjà autorisés. [Décisions et limites](decisions/ADR-0008-identite-contributions.md) · [Interopérabilité](decisions/ADR-0009-gedcom.md). Ces comportements restent à développer.

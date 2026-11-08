@@ -16,7 +16,7 @@ Paul autorise Claire à consulter. Cette visite ne crée pas une appartenance g�
 Une fiche saisie par Claire ressemble à une fiche de Paul. Le système doit permettre une vérification. Un nom identique n’est pas une identité confirmée. La recherche ne doit pas devenir un moyen d’obtenir des données privées d’un autre ensemble.
 
 ### L’identité est confirmée
-Les parties communes doivent être examinées et la réunion des arbres préparée. Les relations et contradictions comptent autant que les champs d’identité. Le résultat doit expliquer les éléments réunis et l’effet sur les droits avant une application contrôlée. Qui valide et selon quelle procédure reste à trancher.
+Les parties communes doivent être examinées et la réunion des arbres préparée. Les relations et contradictions comptent autant que les champs d’identité. Le résultat doit expliquer les éléments réunis et l’effet sur les droits avant une application contrôlée. Le rattachement d’identité est proposé par l’importateur et confirmé par une personne habilitée sur la fiche ; sans responsable disponible, le dossier attend l’administration générale. La validation de la fusion des ensembles et sa gouvernance restent à préciser.
 
 ### Deux versions existent
 Claire indique 1921 comme année de naissance ; Paul indique 1922, avec une autre source. La réunion doit conserver les versions attribuées aux auteurs. Aucune règle « dernier auteur gagnant » ou fiche canonique imposée n’est validée.
@@ -44,9 +44,18 @@ Une simple correspondance candidate ne vaut pas identité confirmée. Le partage
 Compte : identité de connexion. Personne : être humain représenté. Fiche : représentation enregistrée ou affichée. Arbre : ensemble généalogique dont la définition formelle reste à préciser. Calque : version ou contribution attribuée à un auteur ; sa granularité reste ouverte. Visite : droit de lecture, pas appartenance. Fusion : réunion contrôlée, à distinguer du rapprochement d’identité et de la conservation des versions.
 
 ## 5. Questions structurantes
-Droits après fusion, validateur d’identité, unité et affichage des calques, relations contestées dans les calculs, correction d’une erreur, confidentialité des personnes vivantes et séparation d’un ensemble après suppression d’un lien.
+Droits après fusion, définition précise de l’habilitation de confirmation, unité et affichage des calques, relations contestées dans les calculs, correction d’une erreur, confidentialité des personnes vivantes et séparation d’un ensemble après suppression d’un lien.
 
 [Les traiter dans le travail métier](TRAVAIL-EN-COURS.md#chantier-metier) et [SPEC-001](specifications/SPEC-001-regles-a-valider.md). Les anciens exemples SQL de la conversation ne sont pas un modèle accepté.
 
 ## 6. Ce qui n’est pas engagé
 Ni framework imposé, ni fusion automatique, ni registre mondial d’identités, ni mode hors ligne, ni calendrier de production promis. Ces choix nécessiteraient une justification supplémentaire.
+
+## Précisions acceptées le 8 novembre, après 17:08 CET
+Une seule fiche par personne ; les informations concurrentes et leurs contributions sont conservées sans écrasement silencieux. Le découpage exclusif en arbres sanguins proposé puis abandonné n’est pas une règle du projet. La gouvernance des ensembles reste distincte de l’identité individuelle.
+
+L’import et l’export GEDCOM sont requis. Les versions précises et la politique d’export restent à arbitrer.
+
+Choix 1B/2A/3A validés à 17:23 : l’importateur propose l’identité, une personne habilitée sur la fiche confirme ; sans responsable, attente de l’administration générale ; après rattachement et intégration autorisés, une contribution contradictoire est immédiatement visible aux lecteurs déjà autorisés, avec attribution et divergence signalée. Aucun élargissement de droits.
+
+[Décision détaillée](decisions/ADR-0008-identite-contributions.md) · [GEDCOM](decisions/ADR-0009-gedcom.md).

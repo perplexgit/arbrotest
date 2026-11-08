@@ -22,3 +22,6 @@ Les deux premiers chantiers détaillés se trouvent dans [Travail en cours](TRAV
 
 ## Changer le planning
 Expliquer le changement de priorité ou périmètre et ses dépendances. Une estimation future doit mentionner ses hypothèses. Ne pas publier un pourcentage sans méthode de calcul utile.
+
+## Interopérabilité et arbitrages du 8 novembre
+Importer et exporter GEDCOM est une exigence transversale à intégrer avant T-005 (modèle de données). La réalisation du parseur/exporteur reste à planifier après définition des profils et règles ; aucun support exhaustif immédiat n’est promis. T-004 a résolu une partie des scénarios d’identité et de visibilité via les choix 1B/2A/3A. Les règles de synthèse, retrait et réparation restent bloquantes pour les portions correspondantes du modèle.

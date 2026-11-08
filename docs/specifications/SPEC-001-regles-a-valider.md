@@ -1,15 +1,15 @@
 # SPEC-001 — Rendre les règles structurantes non ambiguës
 
-Statut : atelier à mener, pas une spécification déjà approuvée. Se reporter au chantier métier de Travail en cours.
+Statut : partiellement validée le 8 novembre 2026 (fiche unique, divergences et choix 1B/2A/3A). Les questions restantes se traitent dans le chantier métier de Travail en cours.
 
 | Sujet | Question à trancher | Effet sur la conception |
 |---|---|---|
 | Appartenance | Compte, personne, gestion : quel lien ? | Cardinalités et périmètres de droits |
-| Identité | Qui confirme et avec quelles preuves visibles ? | Workflow et confidentialité |
+| Identité | Importateur propose, personne habilitée confirme ; définir le rôle exact et les preuves visibles | Workflow et confidentialité |
 | Attente | Que peut-on saisir pendant la vérification ? | Doublons candidats et blocages |
 | Réunion | Qui valide le rapport et administre ensuite ? | Autorisations et gouvernance |
 | Calque | Fiche entière, champs ou assertions ? | Structure et versions |
-| Contradiction | Que montrent les vues et utilisent les calculs ? | Synthèse et moteur de relations |
+| Contradiction | Contributions intégrées immédiatement visibles aux lecteurs autorisés ; synthèse et usage dans les calculs à définir | Synthèse et moteur de relations |
 | Correction | Comment défaire une erreur après contributions ? | Historique et récupération |
 | Déconnexion | Que devient un ensemble séparé par suppression de lien ? | Définition formelle d’arbre |
 | Personnes vivantes | Qui voit et recherche quoi ? | Tous les accès et suggestions |
@@ -19,3 +19,19 @@ Réponses datées aux six scénarios du chantier métier, règles retenues et cr
 
 ## Import futur
 Les enregistrements historiques, notamment #mariage, devront être compris depuis le code et les données source avant conversion ; aucune structure supposée ne doit être importée aveuglément.
+
+## Résolutions partielles — choix 1B, 2A et 3A du 8 novembre 2026
+Cette spécification n’est plus entièrement ouverte : les résolutions ci-dessous complètent les questions initiales, qui gardent leurs aspects non résolus.
+
+| Sujet | Accepté | Encore ouvert |
+|---|---|---|
+| Identité | Proposition de l’importateur, confirmation par une personne habilitée sur la fiche | Définition de l’habilitation, cas où l’importateur est lui-même habilité |
+| Responsable absent | Dossier en attente de l’administrateur général | Désignation et procédure de cette administration |
+| Divergence | Conservation des versions, sans écrasement ; visibilité immédiate après intégration autorisée | Valeur de synthèse et cartes compactes |
+| Droits | Lecture limitée aux lecteurs déjà autorisés ; pas de pouvoir supplémentaire acquis | Gouvernance complète des ensembles |
+| GEDCOM | Import et export demandés | Profils, médias, politique d’export et mécanisme de réimport |
+
+### Cas de référence à construire
+Marie existe avec naissance en 1921 ; un import propose 1922. Une divergence de date ne crée pas à elle seule une deuxième personne. Avant rattachement, l’identité est confirmée selon 1B/2A. Après intégration autorisée, la fiche unique conserve les deux affirmations, leurs attributions et provenances. Selon 3A, les lecteurs déjà autorisés voient la nouvelle affirmation sans attendre un arbitrage éditorial de sa valeur.
+
+Aucun test n’est annoncé exécuté : il s’agit de comportements à implémenter. Voir [ADR-0008](../decisions/ADR-0008-identite-contributions.md) et [ADR-0009](../decisions/ADR-0009-gedcom.md).

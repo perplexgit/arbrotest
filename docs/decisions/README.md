@@ -13,3 +13,7 @@ Une ADR conserve un choix structurant, les alternatives et ses conséquences. L�
 | [0007](ADR-0007-documentation.md) | Mémoire et reprise | Principe retenu, présentation reconstruite |
 
 Une précision compatible est datée dans la fiche. Un changement qui contredit une décision acceptée reçoit une nouvelle ADR et remplace explicitement l’ancienne sans effacer sa justification. Une idée dans un schéma ne vaut pas validation.
+
+## Décisions complémentaires du 8 novembre
+- [ADR-0008](ADR-0008-identite-contributions.md) — Fiche unique, rapprochement et contributions : principes et choix 1B/2A/3A acceptés ; détails de rôles et modèle encore ouverts.
+- [ADR-0009](ADR-0009-gedcom.md) — Import/export GEDCOM requis ; profils et politique d’export encore proposés.
