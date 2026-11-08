@@ -25,3 +25,6 @@ Expliquer le changement de priorité ou périmètre et ses dépendances. Une est
 
 ## Interopérabilité et arbitrages du 8 novembre
 Importer et exporter GEDCOM est une exigence transversale à intégrer avant T-005 (modèle de données). La réalisation du parseur/exporteur reste à planifier après définition des profils et règles ; aucun support exhaustif immédiat n’est promis. T-004 a résolu une partie des scénarios d’identité et de visibilité via les choix 1B/2A/3A. Les règles de synthèse, retrait et réparation restent bloquantes pour les portions correspondantes du modèle.
+
+## Gouvernance et récupération — 8 novembre, 18:09 CET
+Les règles de gouvernance, traçabilité, annulation, délégation, succession et récupération sont précisées dans ADR-0010 et ADR-0011. Elles doivent être intégrées avant T-005 (modèle de données) : le journal d’événements, les rôles et les flux de récupération influencent le schéma. La réalisation reste à planifier ; aucun support technique n’est implémenté.

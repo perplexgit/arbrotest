@@ -61,3 +61,6 @@ Lisez les règles, l’état réel, puis le [guide développeur](GUIDE-DEVELOPPE
 
 ## Derniers arbitrages métier — 8 novembre, 17:23 CET
 Fiche unique, contributions et divergences conservées ; import/export GEDCOM requis. Rapprochement proposé par l’importateur et confirmé par habilité ; sans responsable, attente de l’administration générale ; après intégration autorisée, visibilité immédiate des contributions aux lecteurs déjà autorisés. [Décisions et limites](decisions/ADR-0008-identite-contributions.md) · [Interopérabilité](decisions/ADR-0009-gedcom.md). Ces comportements restent à développer.
+
+## Derniers arbitrages métier — 8 novembre, 18:09 CET
+Gouvernance et récupération précisées : super-administrateur de plateforme, consultation d’urgence justifiée et journalisée, traçabilité totale avec journaux append-only, annulation de rapprochement validée par le super-administrateur ou délégué, délégation explicite, succession par confirmation d’une personne de confiance de la plateforme. Récupération ordinaire par e-mail ; personnes de confiance multiples avec comptes actifs ; seuil de deux confirmations, procédure dégradée après 72 heures. [ADR-0010](decisions/ADR-0010-gouvernance-tracabilite.md) · [ADR-0011](decisions/ADR-0011-comptes-recuperation.md). Ces comportements restent à développer.

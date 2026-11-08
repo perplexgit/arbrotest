@@ -58,4 +58,9 @@ L’import et l’export GEDCOM sont requis. Les versions précises et la politi
 
 Choix 1B/2A/3A validés à 17:23 : l’importateur propose l’identité, une personne habilitée sur la fiche confirme ; sans responsable, attente de l’administration générale ; après rattachement et intégration autorisés, une contribution contradictoire est immédiatement visible aux lecteurs déjà autorisés, avec attribution et divergence signalée. Aucun élargissement de droits.
 
-[Décision détaillée](decisions/ADR-0008-identite-contributions.md) · [GEDCOM](decisions/ADR-0009-gedcom.md).
+## Précisions acceptées le 8 novembre, jusqu’à 18:09 CET
+Un super-administrateur de plateforme peut débloquer les situations exceptionnelles, consulter exceptionnellement une fiche privée avec justification et trace, et déléguer certaines validations. Il n’est pas propriétaire par défaut des généalogies. Toute action significative est journalisée dans un journal append-only ; les corrections se font par annulation ou compensation, sans effacer l’historique. L’annulation d’un rapprochement est demandée par un administrateur d’ensemble et validée par le super-administrateur ou son délégué. En cas d’indisponibilité durable ou de décès, la succession nécessite la confirmation explicite d’une personne de confiance de la plateforme.
+
+La récupération ordinaire du mot de passe passe par un lien ou code e-mail unique. Les personnes de confiance, obligatoirement titulaires d’un compte actif, aident à la récupération du compte ; la récupération standard exige deux confirmations, avec procédure dégradée après 72 heures si une seule confirme. Elles ne reçoivent pas de droits automatiques sur les généalogies.
+
+[Décision détaillée](decisions/ADR-0008-identite-contributions.md) · [GEDCOM](decisions/ADR-0009-gedcom.md) · [Gouvernance](decisions/ADR-0010-gouvernance-tracabilite.md) · [Comptes](decisions/ADR-0011-comptes-recuperation.md).
