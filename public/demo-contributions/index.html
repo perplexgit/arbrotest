@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Arbroscope — Démonstration contributions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#17283b;font:17px/1.5 system-ui}header,main{max-width:1000px;margin:auto;padding:20px}header{background:#17283b;color:white}h1{font-size:1.6rem}section,article{background:white;border:1px solid #ccd5df;border-radius:12px;padding:20px;margin:16px 0}button,input,select,textarea{font:inherit;padding:10px;border:1px solid #718096;border-radius:6px;max-width:100%}button{cursor:pointer;background:#e8eef5;color:#17283b;margin:4px}button:focus-visible,a:focus-visible{outline:3px solid #176bd1;outline-offset:3px}label{display:block;margin-top:12px}textarea,input{width:100%}nav{display:flex;flex-wrap:wrap}dl{display:grid;grid-template-columns:1fr 2fr;gap:12px}dt{font-weight:600}dd{margin:0}.pending{background:#fff0cc}.validated{background:#d9f1e2}.refused{background:#f9dfe0}.muted{color:#526176}dialog{width:min(700px,94vw);max-height:90vh;border:1px solid #718096;border-radius:12px}dialog::backdrop{background:#17283b99}[hidden]{display:none!important}#notice{min-height:2em}small{display:block}@media(max-width:540px){header,main{padding:12px}dl{grid-template-columns:1fr}dd{margin-bottom:12px}}
+</style>
+<header><small>Démonstration — données fictives — aucune action réelle</small><h1>Arbroscope : contributions et versions</h1><p>Les rôles sont simulés, pas authentifiés. Aucun envoi, aucun dépôt de fichier, aucune sauvegarde.</p><button id="reset">Réinitialiser le scénario</button></header>
+<main>
+<nav aria-label="Vues de démonstration"><button data-view="person">Fiche personne</button><button data-view="claire">Proposer — Claire</button><button data-view="admin">Examen — administrateur</button></nav>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="person"><h2>Paul — personne fictive</h2><p class="muted">Seules les informations principales sont affichées.</p><dl><dt>Naissance</dt><dd><span id="birth">1921</span> <button id="birthDetail" hidden></button></dd><dt>Lieu</dt><dd>Lyon</dd><dt>Profession</dt><dd>Menuisier</dd><dt>Parent</dt><dd><span id="parent">Non renseigné</span> <button id="parentDetail" hidden></button></dd></dl></section>
+<section id="claire" hidden><h2>Version de Claire</h2><p>Correspondance avec Paul auto-confirmée pour cette simulation. Cela ne valide pas les informations proposées.</p><p id="warning"></p><form id="proposal"><label>Année proposée<input id="year" type="number" min="1" max="2100" value="1922" required></label><label>Certitude déclarée<select id="certainty"><option value="100">100 % — certitude avec document</option><option value="75">75 % — certitude sans document</option><option value="50">50 % — doute, demande de confirmation</option><option value="25">25 % — supposition</option></select></label><label><input id="document" type="checkbox" style="width:auto"> Associer le document fictif de démonstration (aucun fichier déposé)</label><p class="muted">100 % nécessite ce document fictif ; 75 % correspond à une certitude sans document. Le document ne prouve rien dans cette maquette.</p><label>Justification<textarea id="explanation" rows="2"></textarea></label><label><input id="addParent" type="checkbox" style="width:auto" checked> Proposer séparément Jean comme parent (données fictives)</label><button>Soumettre la proposition fictive</button></form><div id="claireStatus"></div></section>
+<section id="admin" hidden><h2>Examen administratif simulé</h2><p>Chaque information est traitée séparément. La certitude n’entraîne aucune validation automatique.</p><div id="reviews"></div></section>
+<section><h2>Notifications simulées</h2><p class="muted">Messages affichés uniquement ici ; aucun e-mail envoyé. Canaux réels de modération à définir.</p><ul id="notifications"></ul></section>
+</main>
+<dialog id="details" aria-labelledby="detailTitle"><h2 id="detailTitle">Versions de l’information</h2><div id="detailBody"></div><button id="closeDetail">Fermer</button></dialog>
+<script>
+'use strict';
+// Etat entièrement en mémoire : aucune API, cookie ou persistance de données.
+const $=id=>document.getElementById(id);
+const labels={pending:'En attente',complement:'Complément demandé',validated:'Validé',refused:'Refusé'};
+let proposals=[],messages=[],current={birth:'1921',parent:'Non renseigné'},opener=null;
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
+function notify(text){messages.push(new Date().toLocaleTimeString('fr-FR')+' — '+text);}
+function show(view){for(const id of ['person','claire','admin'])$(id).hidden=id!==view;}
+function openDetail(title,build,source){opener=source;$('detailTitle').textContent=title;$('detailBody').replaceChildren();build($('detailBody'));$('details').showModal();}
+function documentView(source){openDetail('Document fictif — sans valeur probante',body=>{body.append(node('p','Exemple inventé pour tester l’interface : Paul, naissance en 1922. Ce texte n’est ni un acte réel ni un document téléversé.'));},source);}
+function documentButton(){const b=node('button','Consulter le document fictif');b.type='button';b.onclick=()=>documentView(b);return b;}
+function details(kind,source){openDetail('Versions — '+(kind==='birth'?'Naissance':'Parent'),body=>{body.append(node('p','Valeur principale : '+current[kind]));body.append(node('p','Version initiale : '+(kind==='birth'?'1921 — Paul':'Non renseigné')));for(const p of proposals.filter(p=>p.kind===kind)){const a=node('article','');a.append(node('h3',p.value+' — Claire'),node('p',labels[p.status]+' ; certitude déclarée : '+p.certainty+' %'),node('p',p.explanation||'Sans justification supplémentaire'));if(p.document){const b=node('button','Lire le document fictif');b.onclick=()=>{const paragraph=node('p','Document inventé : naissance en 1922. Aucune valeur probante.');a.append(paragraph);b.disabled=true;};a.append(b);}for(const event of p.history)a.append(node('p',event));body.append(a);}},source);}
+function render(){
+$('birth').textContent=current.birth;$('parent').textContent=current.parent;
+$('warning').textContent='Valeur principale actuelle : '+current.birth+'. Une année différente sera signalée comme divergence.';
+for(const kind of ['birth','parent']){const b=$(kind+'Detail'),items=proposals.filter(p=>p.kind===kind);b.hidden=!items.length;if(items.length){const pending=items.some(p=>['pending','complement'].includes(p.status));b.textContent=pending?'Versions — attente':'Versions et historique';b.className=pending?'pending':'';b.onclick=()=>details(kind,b);}}
+$('notifications').replaceChildren(...messages.map(m=>node('li',m)));
+$('claireStatus').replaceChildren(...proposals.map(p=>node('p',p.value+' : '+labels[p.status])));
+$('reviews').replaceChildren();
+if(!proposals.length)$('reviews').append(node('p','Aucune proposition. Commencez dans « Proposer — Claire ».'));
+proposals.forEach(p=>{const a=node('article','');a.className=p.status==='validated'?'validated':p.status==='refused'?'refused':'pending';a.append(node('h3',(p.kind==='birth'?'Naissance':'Parent')+' : '+p.value),node('p','Valeur principale : '+current[p.kind]),node('p','Claire — '+p.certainty+' % — '+labels[p.status]),node('p',p.explanation||'Sans justification supplémentaire'));
+if(p.document)a.append(documentButton());
+// Les décisions finales sont verrouillées dans ce scénario, sans simuler une réouverture non définie.
+if(['pending','complement'].includes(p.status)){const label=node('label','Question ou motif (obligatoire pour complément/refus)'),reason=document.createElement('textarea');reason.rows=2;label.append(reason);a.append(label);
+for(const [action,text] of [['validated','Valider'],['complement','Demander un complément'],['refused','Refuser']]){const b=node('button',text);b.onclick=()=>{const why=reason.value.trim();if(action!=='validated'&&!why){$('notice').textContent='Saisissez une question ou un motif.';reason.focus();return;}p.status=action;if(action==='validated')current[p.kind]=p.value;const event=new Date().toLocaleString('fr-FR')+' — Administrateur fictif : '+labels[action]+(why?' — '+why:'');p.history.push(event);notify('Claire : '+p.value+' — '+labels[action]+(why?' — '+why:''));render();$('notice').textContent='Action simulée enregistrée en mémoire.';};a.append(b);}}
+for(const event of p.history)a.append(node('p',event));
+if(p.status==='complement'){const label=node('label','Réponse fictive de Claire'),reply=document.createElement('textarea');label.append(reply);const send=node('button','Ajouter la réponse de Claire');send.onclick=()=>{if(!reply.value.trim()){reply.focus();return;}p.history.push(new Date().toLocaleString('fr-FR')+' — Claire : '+reply.value.trim());notify('Administrateur : Claire a répondu pour '+p.value);render();$('notice').textContent='Réponse ajoutée ; le statut reste « complément demandé ». Transition finale à définir.';};a.append(label,send);}
+$('reviews').append(a);});
+}
+$('proposal').onsubmit=event=>{event.preventDefault();if(proposals.length){$('notice').textContent='Réinitialisez pour recommencer une soumission.';return;}const certainty=$('certainty').value,doc=$('document').checked;if(certainty==='100'&&!doc){$('notice').textContent='100 % nécessite le document fictif.';return;}if(certainty==='75'&&doc){$('notice').textContent='75 % correspond à une certitude sans document : retirez le document ou choisissez un autre niveau.';return;}const value=String(Number($('year').value));if(value===current.birth){$('notice').textContent='Choisissez une année différente pour tester la divergence.';return;}const base={certainty,document:doc,explanation:$('explanation').value.trim(),status:'pending'};proposals.push({...base,kind:'birth',value,history:[]});if($('addParent').checked)proposals.push({...base,kind:'parent',value:'Jean (personne fictive)',history:[]});notify('Contributeurs concernés : auto-confirmation fictive et propositions de Claire.');render();$('notice').textContent='Propositions fictives soumises. Le niveau choisi est repris pour chaque proposition de cet exemple.';show('person');};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+$('closeDetail').onclick=()=>$('details').close();$('details').addEventListener('close',()=>{if(opener&&opener.isConnected)opener.focus();});
+$('reset').onclick=()=>{proposals=[];messages=[];current={birth:'1921',parent:'Non renseigné'};$('proposal').reset();render();show('person');$('notice').textContent='Scénario réinitialisé.';};
+render();
+</script>
+</html>
