@@ -35,3 +35,19 @@ Cette spécification n’est plus entièrement ouverte : les résolutions ci-des
 Marie existe avec naissance en 1921 ; un import propose 1922. Une divergence de date ne crée pas à elle seule une deuxième personne. Avant rattachement, l’identité est confirmée selon 1B/2A. Après intégration autorisée, la fiche unique conserve les deux affirmations, leurs attributions et provenances. Selon 3A, les lecteurs déjà autorisés voient la nouvelle affirmation sans attendre un arbitrage éditorial de sa valeur.
 
 Aucun test n’est annoncé exécuté : il s’agit de comportements à implémenter. Voir [ADR-0008](../decisions/ADR-0008-identite-contributions.md) et [ADR-0009](../decisions/ADR-0009-gedcom.md).
+
+## Résolutions complémentaires — gouvernance et récupération (8 novembre 2026, 18:09 CET)
+
+| Sujet | Accepté | Encore ouvert |
+|---|---|---|
+| Super-administrateur | Rôle de plateforme ; déblocages exceptionnels ; pas de propriété par défaut | Périmètre exact des droits |
+| Consultation d’urgence | Possible, justifiée, limitée, journalisée ; journal réservé aux administrateurs ; pas de notification automatique | Politique de conservation |
+| Traçabilité | Tout est tracé ; journaux append-only ; corrections par annulation/compensation | Schéma des événements |
+| Annulation de rapprochement | Demande par administrateur d’ensemble ; validation par super-admin ou délégué | Délégation et périmètre |
+| Délégation | Possible, explicite, limitée, révocable, tracée | Rôles délégables |
+| Succession | Confirmation par personne de confiance de la plateforme ; formulaire explicite ; droits limités | Critères d’indisponibilité et composition du groupe |
+| Récupération de compte | Lien/code e-mail unique ; nouveau mot de passe ; sessions invalidées | Durée du lien et règles anti-abus |
+| Personnes de confiance | Plusieurs, comptes actifs obligatoires ; pas d’accès automatique aux généalogies | Nombre maximal et contrôles |
+| Seuil de récupération | Deux confirmations ; procédure dégradée après 72 heures si une seule | Contrôles exacts de la procédure dégradée |
+
+Voir [ADR-0010](../decisions/ADR-0010-gouvernance-tracabilite.md) et [ADR-0011](../decisions/ADR-0011-comptes-recuperation.md).
