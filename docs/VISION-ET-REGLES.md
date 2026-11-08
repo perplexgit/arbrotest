@@ -63,4 +63,7 @@ Un super-administrateur de plateforme peut débloquer les situations exceptionne
 
 La récupération ordinaire du mot de passe passe par un lien ou code e-mail unique. Les personnes de confiance, obligatoirement titulaires d’un compte actif, aident à la récupération du compte ; la récupération standard exige deux confirmations, avec procédure dégradée après 72 heures si une seule confirme. Elles ne reçoivent pas de droits automatiques sur les généalogies.
 
+## Précision acceptée le 8 novembre, 19:07 CET
+Les notifications e-mail liées à l’auto-confirmation d’un rapprochement sont désactivables par chaque contributeur dans ses préférences. La désactivation prend effet immédiatement, sans délai de grâce. Les notifications dans l’interface restent obligatoires. Toutes les notifications, envoyées ou non, sont journalisées.
+
 [Décision détaillée](decisions/ADR-0008-identite-contributions.md) · [GEDCOM](decisions/ADR-0009-gedcom.md) · [Gouvernance](decisions/ADR-0010-gouvernance-tracabilite.md) · [Comptes](decisions/ADR-0011-comptes-recuperation.md).
