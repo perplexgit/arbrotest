@@ -19,3 +19,9 @@ La refonte est développée dans **arbrotest**, séparément du site de producti
 | Comment démarrer une conversation ? | [req.md](req.md) |
 
 Cette édition est préparée depuis le dépôt vérifié au commit bd3be37 et la conversation fondatrice des 7 et 8 novembre 2026. Les anciens documents restent consultables dans Git. Les fonctionnalités décrites comme cibles ne sont pas présentées comme déjà codées.
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0) - see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2026 Arbroscope
